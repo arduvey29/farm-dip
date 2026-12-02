@@ -3,19 +3,21 @@ import { asset } from "@/lib/assets";
 
 /*
   The catalogue: one ghee, Farm Dip Pure Desi Ghee made from buffalo milk, in three sizes.
-  Prices are the brand's own. Images are generated placeholders (scripts/generate-placeholders.mjs);
-  swap them for real photography (WebP/AVIF, 1600px square) and bump ASSET_VERSION.
+  Prices are the brand's own. Photos come from scripts/product-photos.mjs and show the 1 L glass jar,
+  which the 500 ml card also uses (same jar and label); the 5 L dolchi is still drawn art
+  (scripts/generate-placeholders.mjs) until it is photographed. Bump ASSET_VERSION when any change.
   In Shopify this becomes one product with three variants; see SHOPIFY.md.
 */
 
 const SLUG = "pure-desi-buffalo-ghee";
 const img = (name: string) => asset(`/images/products/${SLUG}/${name}.svg`);
+const photo = (name: string) => asset(`/images/products/${SLUG}/photo-${name}.jpg`);
 
 // MRPs, SKUs and packaging from the team's product update (syAnasali, 2026-11-07).
 // The MRP shown struck through must match the MRP printed on the pack (Legal Metrology rules).
 const variants: Variant[] = [
-  { id: "500-ml", label: "500 ml", volumeMl: 500, price: 1350, mrp: 1699, sku: "FD-BUF-500", packaging: "Jar", inStock: true, image: img("jar") },
-  { id: "1-l", label: "1 L", volumeMl: 1000, price: 2210, mrp: 2799, sku: "FD-BUF-1000", packaging: "Jar", inStock: true, image: img("jar-1l") },
+  { id: "500-ml", label: "500 ml", volumeMl: 500, price: 1350, mrp: 1699, sku: "FD-BUF-500", packaging: "Jar", inStock: true, image: photo("front") },
+  { id: "1-l", label: "1 L", volumeMl: 1000, price: 2210, mrp: 2799, sku: "FD-BUF-1000", packaging: "Jar", inStock: true, image: photo("front") },
   { id: "5-l", label: "5 L", volumeMl: 5000, price: 9900, mrp: 12499, sku: "FD-BUF-5000", packaging: "Jar", inStock: true, image: img("dolchi"), bestValue: true },
 ];
 
@@ -55,10 +57,14 @@ export const products: Product[] = [
       { label: "Packed in", value: "Airtight food-grade jars with freshness seal (500 ml, 1 L, 5 L)" },
     ],
     images: [
-      { src: img("jar"), alt: "Jar of Farm Dip pure desi buffalo ghee with a red cloth tied over the lid, on a banana leaf" },
-      { src: img("texture"), alt: "Close view of creamy white buffalo ghee on a wooden spoon" },
-      { src: img("sizes"), alt: "Farm Dip buffalo ghee in 500 ml, 1 L and 5 L jars" },
-      { src: img("dolchi"), alt: "5 litre jar of Farm Dip buffalo ghee" },
+      { src: photo("front"), alt: "Farm Dip pure desi buffalo ghee in a 1 L glass jar with a gold lid" },
+      { src: photo("log"), alt: "Jar of Farm Dip buffalo ghee on a tree stump outdoors" },
+      { src: photo("angle"), alt: "Farm Dip ghee jar from above, showing the creamy white ghee and the badge on the lid" },
+      { src: photo("back"), alt: "Back of the Farm Dip jar: from the heart of our farms to your home, pure goodness in every spoon" },
+      { src: photo("stone"), alt: "Farm Dip buffalo ghee jar on a stone among dry herbs" },
+      { src: photo("lid"), alt: "Farm Dip lid with the farmer resting under a banyan tree" },
+      { src: photo("leaves"), alt: "Farm Dip buffalo ghee jar resting on dry leaves" },
+      { src: img("dolchi"), alt: "5 litre steel dolchi of Farm Dip buffalo ghee" },
     ],
     variants,
     defaultVariant: "1-l",

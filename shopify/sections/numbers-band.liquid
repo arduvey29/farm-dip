@@ -1,4 +1,4 @@
-{%- comment -%} A molten-gold band of big numbers. Its bottom edge drips into the next section as you scroll. {%- endcomment -%}
+{%- comment -%} A molten-gold band of big numbers. {%- endcomment -%}
 <section aria-label="{{ section.settings.label | escape }}" class="relative bg-ghee-400 text-ink-950">
   <dl class="wrap grid grid-cols-2 gap-x-6 gap-y-7 pt-10 pb-12 lg:grid-cols-4 lg:pt-14 lg:pb-16">
     {%- for block in section.blocks -%}
@@ -8,7 +8,6 @@
       </div>
     {%- endfor -%}
   </dl>
-  {%- if section.settings.drip -%}{% render 'ghee-drip' %}{%- endif -%}
 </section>
 
 {% schema %}
@@ -16,8 +15,7 @@
   "name": "Numbers band",
   "tag": "div",
   "settings": [
-    { "type": "text", "id": "label", "label": "Label for screen readers", "default": "Farm Dip in numbers" },
-    { "type": "checkbox", "id": "drip", "label": "Ghee drips off the bottom edge", "default": true, "info": "The next section needs extra top space for the drips." }
+    { "type": "text", "id": "label", "label": "Label for screen readers", "default": "Farm Dip in numbers" }
   ],
   "blocks": [
     {

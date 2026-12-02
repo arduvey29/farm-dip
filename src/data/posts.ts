@@ -13,7 +13,7 @@ export const posts: Post[] = [
     quickAnswer:
       "Buffalo ghee is made from buffalo milk, which has roughly twice the fat of cow milk and almost no beta-carotene. So buffalo ghee is creamy white, thicker and richer, and sets firm when cool. Cow ghee is yellow and lighter. Both are pure ghee; buffalo ghee is the classic choice for halwa, mithai, parathas and frying.",
     category: "Buying guide",
-    cover: asset("/images/blog/buffalo-ghee-vs-cow-ghee.svg"),
+    cover: asset("/images/blog/buffalo-ghee-vs-cow-ghee.jpg"),
     datePublished: "2026-11-07",
     dateModified: "2026-11-07",
     readingMinutes: 5,
@@ -90,7 +90,7 @@ export const posts: Post[] = [
     quickAnswer:
       "Pure desi buffalo ghee is made from whole buffalo milk, which is naturally rich in milk fat. That gives it a distinctly rich aroma, a creamy danedar (grainy) texture and a high smoke point, which is why it is a favourite for traditional cooking, tadka and festive sweets.",
     category: "Buying guide",
-    cover: asset("/images/blog/benefits-of-pure-buffalo-ghee.svg"),
+    cover: asset("/images/blog/benefits-of-pure-buffalo-ghee.jpg"),
     datePublished: "2026-11-07",
     dateModified: "2026-11-07",
     readingMinutes: 4,
@@ -152,7 +152,7 @@ export const posts: Post[] = [
     quickAnswer:
       "At home, you can melt a spoon of ghee: pure ghee melts quickly and turns dark brown; adulterated ghee melts slowly or stays pale. For vanaspati, FSSAI's DART guide suggests mixing melted ghee with hydrochloric acid and sugar: a crimson colour means added vanaspati. Only a lab test can rule out vegetable fats reliably.",
     category: "Purity",
-    cover: asset("/images/blog/how-to-check-ghee-purity.svg"),
+    cover: asset("/images/blog/how-to-check-ghee-purity.jpg"),
     datePublished: "2026-06-30",
     dateModified: "2026-10-15",
     readingMinutes: 7,
@@ -235,7 +235,7 @@ export const posts: Post[] = [
     quickAnswer:
       "Ghee has a smoke point of about 250°C (482°F), much higher than butter at about 150°C, because the milk solids that burn in butter have been removed. That makes ghee well suited to tadka, sautéing, roasting and deep frying.",
     category: "Cooking",
-    cover: asset("/images/blog/ghee-smoke-point-cooking.svg"),
+    cover: asset("/images/blog/ghee-smoke-point-cooking.jpg"),
     datePublished: "2026-09-05",
     dateModified: "2026-10-10",
     readingMinutes: 4,
@@ -299,7 +299,7 @@ export const posts: Post[] = [
     quickAnswer:
       "Store ghee in a closed jar in a cool, dark cupboard. Unopened, pure ghee keeps for about 12 months; opened, it keeps for months if you always use a clean, dry spoon. Refrigeration is not needed. Ghee has gone bad if it smells sour or soapy, or shows mould.",
     category: "Storage",
-    cover: asset("/images/blog/how-to-store-ghee.svg"),
+    cover: asset("/images/blog/how-to-store-ghee.jpg"),
     datePublished: "2026-05-18",
     dateModified: "2026-10-05",
     readingMinutes: 4,

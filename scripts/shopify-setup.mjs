@@ -57,15 +57,16 @@ async function gql(query, variables = {}) {
 /* ---------- Uploads: local file -> Shopify Files, returns the file's CDN URL ---------- */
 async function upload(file) {
   const filename = basename(file);
+  const mimeType = filename.endsWith(".jpg") ? "image/jpeg" : "image/png";
   const size = statSync(file).size;
   const { stagedUploadsCreate } = await gql(
     `mutation($input: [StagedUploadInput!]!) { stagedUploadsCreate(input: $input) { stagedTargets { url resourceUrl parameters { name value } } userErrors { field message } } }`,
-    { input: [{ filename, mimeType: "image/png", resource: "IMAGE", httpMethod: "POST", fileSize: String(size) }] },
+    { input: [{ filename, mimeType, resource: "IMAGE", httpMethod: "POST", fileSize: String(size) }] },
   );
   const target = stagedUploadsCreate.stagedTargets[0];
   const form = new FormData();
   for (const p of target.parameters) form.append(p.name, p.value);
-  form.append("file", new Blob([readFileSync(file)], { type: "image/png" }), filename);
+  form.append("file", new Blob([readFileSync(file)], { type: mimeType }), filename);
   const up = await fetch(target.url, { method: "POST", body: form });
   if (!up.ok) throw new Error(`upload of ${filename} failed (${up.status})`);
   return target.resourceUrl;
@@ -94,18 +95,22 @@ async function product() {
   if (dry) return console.log("product: would create");
   const csv = readFileSync(join(setup, "products.csv"), "utf8");
   const body = csv.match(/"(<p>[\s\S]*?<\/p>)"/)[1].replace(/""/g, '"');
+  // The photos come from scripts/product-photos.mjs; the 5 L dolchi is still drawn art until it is photographed.
   const images = [
-    ["jar.png", "Jar of Farm Dip pure desi buffalo ghee with a green cloth tied over the lid"],
-    ["jar-1l.png", "1 litre jar of Farm Dip buffalo ghee"],
-    ["dolchi.png", "5 litre jar of Farm Dip buffalo ghee"],
-    ["texture.png", "Close view of creamy white buffalo ghee on a wooden spoon"],
-    ["sizes.png", "Farm Dip buffalo ghee in 500 ml, 1 L and 5 L jars"],
+    ["photo-front.jpg", "Farm Dip pure desi buffalo ghee in a 1 L glass jar with a gold lid"],
+    ["photo-log.jpg", "Jar of Farm Dip buffalo ghee on a tree stump outdoors"],
+    ["photo-angle.jpg", "Farm Dip ghee jar from above, showing the creamy white ghee and the badge on the lid"],
+    ["photo-back.jpg", "Back of the Farm Dip jar: from the heart of our farms to your home, pure goodness in every spoon"],
+    ["photo-stone.jpg", "Farm Dip buffalo ghee jar on a stone among dry herbs"],
+    ["photo-lid.jpg", "Farm Dip lid with the farmer resting under a banyan tree"],
+    ["photo-leaves.jpg", "Farm Dip buffalo ghee jar resting on dry leaves"],
+    ["dolchi.png", "5 litre steel dolchi of Farm Dip buffalo ghee"],
   ];
   const staged = {};
   for (const [name] of images) staged[name] = await upload(join(setup, "images", name));
   const sizes = [
-    ["500 ml", "FD-BUF-500", 900, "1350", "1699", "jar.png"],
-    ["1 L", "FD-BUF-1000", 1700, "2210", "2799", "jar-1l.png"],
+    ["500 ml", "FD-BUF-500", 900, "1350", "1699", "photo-front.jpg"],
+    ["1 L", "FD-BUF-1000", 1700, "2210", "2799", "photo-front.jpg"],
     ["5 L", "FD-BUF-5000", 5600, "9900", "12499", "dolchi.png"],
   ];
   const input = {
@@ -221,7 +226,7 @@ async function blog() {
       continue;
     }
     const body = html.slice(html.indexOf("-->") + 3).trim();
-    const cover = await fileUrl(await upload(join(setup, "blog", file.replace(".html", ".png"))), meta.Title);
+    const cover = await fileUrl(await upload(join(setup, "blog", file.replace(".html", ".jpg"))), meta.Title);
     await gql(`mutation($article: ArticleCreateInput!) { articleCreate(article: $article) { article { id } userErrors { field message } } }`, {
       article: {
         blogId: blog.id,

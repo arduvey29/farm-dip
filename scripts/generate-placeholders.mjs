@@ -70,7 +70,6 @@ function hash(str) {
 }
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-const SERIF = "Georgia, 'Times New Roman', serif";
 const SANS = "'Segoe UI', Arial, sans-serif";
 
 function granules(seed, { x, y, w, h, count, colors, rMin = 2, rMax = 7 }) {
@@ -376,45 +375,7 @@ for (const old of ["logo.svg", "farm-deep-badge.svg", "farm-deep-emblem.svg", "f
 write("brand/farm-dip-badge.svg", badgeSvg("fd"));
 write("brand/farm-dip-emblem.svg", emblemSvg("fe"));
 
-/* ---------- Blog covers ---------- */
-const posts = [
-  { slug: "buffalo-ghee-vs-cow-ghee", title: "Buffalo ghee vs cow ghee", tag: "Buying guide" },
-  { slug: "benefits-of-pure-buffalo-ghee", title: "Pure buffalo ghee: taste, texture, nutrition", tag: "Buying guide" },
-  { slug: "how-to-check-ghee-purity", title: "How to check ghee purity at home", tag: "Purity" },
-  { slug: "ghee-smoke-point-cooking", title: "Ghee smoke point and cooking", tag: "Cooking" },
-  { slug: "how-to-store-ghee", title: "How to store ghee", tag: "Storage" },
-];
-
-function wrap(text, max) {
-  const words = text.split(" ");
-  const lines = [];
-  let line = "";
-  for (const w of words) {
-    if ((line + " " + w).trim().length > max) {
-      lines.push(line.trim());
-      line = w;
-    } else line += " " + w;
-  }
-  if (line.trim()) lines.push(line.trim());
-  return lines;
-}
-
-for (const p of posts) {
-  const lines = wrap(p.title, 22);
-  const text = lines.map((l, i) => `<text x="90" y="${232 + i * 72}" font-family="${SERIF}" font-size="62" font-weight="700" fill="${C.chandan}">${esc(l)}</text>`).join("");
-  write(
-    `blog/${p.slug}.svg`,
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
-  <rect width="1200" height="630" fill="${C.lal}"/>
-  <rect x="24" y="24" width="1152" height="582" fill="none" stroke="${C.peetal}" stroke-width="3"/>
-  <rect x="34" y="34" width="1132" height="562" fill="none" stroke="${C.peetal}" stroke-width="1.2"/>
-  <g opacity="0.95">${rangoli(960, 330, 230, { wash: false })}</g>
-  ${badge(960, 200, 260, `cover${hash(p.slug)}`)}
-  <text x="90" y="140" font-family="${SANS}" font-size="28" font-weight="600" fill="${C.haldi}">${esc(p.tag)}</text>
-  ${text}
-</svg>`,
-  );
-}
+/* Blog covers are photo covers now, rendered from the product photos (public/images/blog/*.jpg). */
 
 /* ---------- Story scenes: placeholder with art-direction caption ---------- */
 const scenes = [

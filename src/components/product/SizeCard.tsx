@@ -49,8 +49,8 @@ export function SizeCard({
           height={600}
           loading={eager ? "eager" : "lazy"}
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 48vw, 48vw"
-          className={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.05] ${
-            imageClassName || (compact ? "h-52 sm:h-56 lg:h-60" : "aspect-square sm:aspect-[4/5]")
+          className={`transition-transform duration-500 group-hover:scale-[1.05] ${
+            imageClassName || (compact ? "mx-auto w-auto h-52 sm:h-56 lg:h-60 object-contain mask-x-from-78% mask-y-from-90% mix-blend-multiply" : "w-full aspect-square sm:aspect-[4/5] object-cover")
           }`}
         />
         {variant.bestValue ? (

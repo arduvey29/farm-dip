@@ -5,7 +5,7 @@
 
     [data-pausable]          pauses CSS animations inside while off screen
     .journey                 the scroll-driven ghee journey ([data-beat], [data-scene], [data-i], [data-stage])
-    [data-progress]          gets --p from 0 to 1 as it scrolls up the screen (ghee drips, the pour)
+    [data-progress]          gets --p from 0 to 1 as it scrolls up the screen (the pour)
     [data-hello-button]      tapping it makes the closest [data-hello-scene] say hello
     [data-cart-target]       where flyToCart() drops land (the header cart icon)
 */
@@ -80,7 +80,7 @@ export function driveJourney(root: HTMLElement): Cleanup {
 
 /**
  * Writes --p on `el`, from 0 when its top edge reaches `start` (a fraction of the screen height
- * from the top) to 1 when it reaches `end`. Drives the ghee drips and the pour. With reduced
+ * from the top) to 1 when it reaches `end`. Drives the pour. With reduced
  * motion it holds a still value instead of tracking the scroll.
  */
 export function trackProgress(el: HTMLElement, { start = 1, end = 0.25, still = 0.6 } = {}): Cleanup {

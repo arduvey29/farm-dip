@@ -24,7 +24,7 @@ export function GheeJourney({
   title?: string;
   /** On the how-it's-made page itself, drop the link back to it. */
   onProcessPage?: boolean;
-  /** Top padding; more when a band of dripping ghee sits just above. */
+  /** Top padding. */
   topSpace?: string;
 }) {
   return (

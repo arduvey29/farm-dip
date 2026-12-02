@@ -34,6 +34,7 @@ const copies = [
   ["src/assets/fonts/Eczar-Bold.ttf", "Eczar-Bold.ttf"],
   ["public/images/brand/farm-dip-badge.svg", "farm-dip-badge.svg"],
   ["public/images/brand/farm-dip-emblem.svg", "farm-dip-emblem.svg"],
+  ["public/apple-touch-icon.png", "farm-dip-apple-icon.png"],
   ["public/images/report/test-report-qr.png", "test-report-qr.png"],
   ["public/video/farmdip vid.mp4", "farm-dip-video.mp4"],
   ...["a1", "a2", "a3", "a4", "c1", "c2", "c3", "c4", "c5", "c6"].map((n) => [`public/images/farm/${n}.jpeg`, `farm-${n}.jpeg`]),

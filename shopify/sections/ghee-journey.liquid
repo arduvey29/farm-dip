@@ -9,7 +9,7 @@
   assign shop_url = product.url | default: routes.all_products_collection_url
 -%}
 <section class="journey relative bg-pasture-950 text-cream" data-step="0" aria-labelledby="journey-{{ section.id }}">
-  <div class="wrap {% if section.settings.after_drip %}pt-32 lg:pt-36{% else %}pt-16 lg:pt-24{% endif %}">
+  <div class="wrap pt-16 lg:pt-24">
     <div class="grid gap-4 lg:grid-cols-2 lg:items-end lg:gap-6">
       <div class="max-w-3xl">
         <h2 id="journey-{{ section.id }}" class="font-display leading-[1.04] text-balance text-3xl sm:text-4xl lg:text-5xl text-cream">{{ section.settings.title }}</h2>
@@ -73,7 +73,6 @@
     { "type": "textarea", "id": "lead", "label": "Text", "default": "Full-fat buffalo milk, a slow flame, a night to set, a wooden madhani and a muslin cloth. No shortcuts. Scroll to follow one batch." },
     { "type": "product", "id": "product", "label": "Product for the \"Shop ghee\" button" },
     { "type": "checkbox", "id": "show_process_link", "label": "Show \"The process in detail\" button", "default": true },
-    { "type": "checkbox", "id": "after_drip", "label": "Extra top space (when a dripping band sits above)", "default": false },
     { "type": "text", "id": "promise", "label": "Promise beside the buttons", "default": "No preservatives, no additives, ever" }
   ],
   "blocks": [

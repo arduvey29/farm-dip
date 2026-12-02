@@ -13,7 +13,6 @@ import { GheeJourney } from "@/components/story/GheeJourney";
 import { CompareTable } from "@/components/story/CompareTable";
 import { ChurnScene } from "@/components/story/JourneyScenes";
 import { Pausable } from "@/components/art/Pausable";
-import { GheeDrip } from "@/components/art/GheeDrip";
 
 const title = "How Desi Buffalo Ghee Is Made | Traditional Bilona Method in 8 Steps";
 const description =
@@ -78,11 +77,10 @@ export default function HowItsMadePage() {
             </div>
           ))}
         </dl>
-        <GheeDrip />
       </section>
 
       {/* The same scroll-driven journey as the home page: one scene per step. */}
-      <GheeJourney id="steps" title="The eight steps, one batch at a time." onProcessPage topSpace="pt-32 lg:pt-36" />
+      <GheeJourney id="steps" title="The eight steps, one batch at a time." onProcessPage />
 
       <section className="bg-oat" aria-labelledby="vs">
         <div className="wrap grid gap-8 py-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-10 lg:py-20">

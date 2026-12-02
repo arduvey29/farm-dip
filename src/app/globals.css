@@ -2,7 +2,7 @@
 
 /*
   Farm Dip design tokens. Semi-modern, warm, and about one thing: ghee.
-    ghee     molten gold, the brand colour: big bands, buttons, the drips
+    ghee     molten gold, the brand colour: big bands, buttons
     pasture  deep green of the fields Rani grazes, for dark sections and the footer
     ink      Rani's plum-black coat, for text
     cream    the page, the colour of set buffalo ghee; oat for quiet panels; milk for cards
@@ -368,7 +368,7 @@ body {
   }
 }
 
-/* ---------- Living art: Rani the buffalo, the ghee journey, the drips and the pour ---------- */
+/* ---------- Living art: Rani the buffalo, the ghee journey and the pour ---------- */
 
 /* Sky colours for the journey stage. Registered so the gradient can fade between times of day. */
 @property --sky-a {
@@ -860,69 +860,6 @@ body {
   /* Steam fades as the strained ghee cools. */
   .cool-scroll {
     opacity: calc(1 - var(--sp, 0));
-  }
-
-  /* ---------- Ghee drips ----------
-     Hang below a gold band. trackProgress() in lib/motion writes --p (0 to 1) as the band scrolls up,
-     so the drips lengthen and the last drop falls away. Static at a mid length without JavaScript. */
-  .drip {
-    --p: 0.45;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    height: 0;
-    z-index: 5;
-    pointer-events: none;
-    color: var(--drip, var(--color-ghee-400));
-  }
-  .drip-wave {
-    position: absolute;
-    left: 0;
-    top: -1px;
-    display: block;
-    width: 100%;
-    height: 28px;
-  }
-  .drip-drop {
-    position: absolute;
-    top: 8px;
-    width: var(--w);
-    margin-left: calc(var(--w) / -2);
-    height: calc(var(--len) * (0.75 + 0.25 * var(--p)));
-    border-radius: 0 0 999px 999px;
-    background-color: currentColor;
-    background-image: linear-gradient(90deg, transparent 22%, rgb(255 255 255 / 0.4) 34%, transparent 50%);
-  }
-  @media (max-width: 640px) {
-    .drip-drop {
-      height: calc(var(--len) * 0.75 * (0.8 + 0.2 * var(--p)));
-    }
-  }
-  .drip-drop::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    bottom: calc(var(--w) * -0.38);
-    width: calc(var(--w) * 1.25);
-    aspect-ratio: 1;
-    border-radius: 50%;
-    translate: -50% 0;
-    background: inherit;
-  }
-  /* A drop that lets go and falls once the drip is long. */
-  .drip-drop[data-falls]::before {
-    --fall: max(0, calc((var(--p) - 0.78) * 4.5));
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: calc(100% + var(--w) * 0.3);
-    width: calc(var(--w) * 0.65);
-    aspect-ratio: 3 / 4;
-    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    background: currentColor;
-    translate: -50% calc(var(--fall) * 14px);
-    opacity: calc(min(1, var(--fall) * 5) * (1 - var(--fall)));
   }
 
   /* ---------- The pour (home page aim section) ----------

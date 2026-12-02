@@ -41,7 +41,7 @@
             assign eager = true
           endif
         -%}
-        {% render 'size-card', product: product, variant: variant, badge: badge, badge_style: style, packaging: section.settings.packaging, compact: true, eager: eager, image_class: 'h-24 xs:h-28 sm:h-36 md:h-40 lg:h-44 xl:h-52 object-contain p-2' %}
+        {% render 'size-card', product: product, variant: variant, badge: badge, badge_style: style, packaging: section.settings.packaging, compact: true, eager: eager, image_class: 'mx-auto w-auto h-24 xs:h-28 sm:h-36 md:h-40 lg:h-44 xl:h-52 object-contain mask-x-from-78% mask-y-from-90% mix-blend-multiply' %}
       {%- endfor -%}
 
       {%- if section.settings.show_help -%}

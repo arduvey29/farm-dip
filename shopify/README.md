@@ -25,6 +25,7 @@ npm run theme:push        # build, then upload as a new unpublished theme
 npm run theme:templates   # rewrite templates/ and setup/ from src/data (overwrites theme-editor changes in this copy)
 npm run shopify:setup     # create the product, pages, blog posts, policies, FIRSTJAR and India shipping (skips what exists)
 npm run theme:upload -- <themeId> <file in shopify/>...   # upload files with the API key when the CLI login has expired
+node scripts/product-photos.mjs "<folder of original photos>"   # product photos for the site and setup/images
 ```
 
 `shopify:setup` and `theme:upload` read `.env.shopify` (git-ignored): `SHOPIFY_STORE`, `SHOPIFY_STORE_PASSWORD`, and the Client ID and Secret of the "Farm Dip" app in the Dev Dashboard, installed on the store. The live theme is #168508555426 on qqcs2d-fz.myshopify.com.
@@ -54,7 +55,7 @@ Do these in the Shopify admin (the left menu; **Settings** is the gear at the bo
    Shopify does not allow the theme's code or CSS in checkout on Basic; these editor settings are the full set.
 7. **Policies.** Settings > Policies: paste `setup/policies/refund.html`, `privacy.html`, `terms.html` and `shipping.html` (use the editor's "Show HTML" button).
 8. **Notifications.** Settings > Notifications: set the sender email and add the logo.
-9. **Product.** Products > Import: upload `setup/products.csv`. It creates "Pure Desi Buffalo Ghee" with 500 ml, 1 L and 5 L at ₹1,350 / ₹2,210 / ₹9,900 (MRP ₹1,699 / ₹2,799 / ₹12,499) and the five images. The images load from GitHub, so the repo must be pushed first. Check the weights (they are estimates) and the stock settings after import.
+9. **Product.** The photos are in `setup/images/photo-*.jpg` (1600 x 1920 studio shots, 1000 x 1200 outdoor shots, all 5:6); `npm run shopify:setup` uploads them, with the front photo on the 500 ml and 1 L sizes and the drawn dolchi on 5 L until it is photographed. Or Products > Import: upload `setup/products.csv`. It creates "Pure Desi Buffalo Ghee" with 500 ml, 1 L and 5 L at ₹1,350 / ₹2,210 / ₹9,900 (MRP ₹1,699 / ₹2,799 / ₹12,499) and the five images. The images load from GitHub, so the repo must be pushed first. Check the weights (they are estimates) and the stock settings after import.
 10. **Pages.** Online Store > Pages > Add page, for each row below. Leave the content empty and choose the template on the right:
 
     | Title | Template |
@@ -67,15 +68,17 @@ Do these in the Shopify admin (the left menu; **Settings** is the gear at the bo
     | Track your order | page.track-order |
 
     Keep the URL handles `about`, `how-its-made`, `lab-reports`, `contact`, `faq` and `track-order`: the theme links to them.
-11. **Blog.** Online Store > Blog posts > Manage blogs > Add blog, title "Know your ghee", handle `know-your-ghee`. Then add each post in `setup/blog/`: the title, handle, tags and excerpt are in the comment at the top of each file; paste the rest with "Show HTML"; upload the matching PNG as the featured image.
+11. **Blog.** Online Store > Blog posts > Manage blogs > Add blog, title "Know your ghee", handle `know-your-ghee`. Then add each post in `setup/blog/`: the title, handle, tags and excerpt are in the comment at the top of each file; paste the rest with "Show HTML"; upload the matching JPG (2400 x 1260) as the featured image.
 12. **Menus.** Online Store > Navigation. The theme shows the right links even without menus. To edit them yourself, create menus and choose them in the theme editor (Header > Main menu, Footer > Column 1 to 4).
 13. **Discounts.** Discounts > Create discount > Amount off order: code `FIRSTJAR`, 10%.
 14. **Theme.** Upload the theme (`npm run theme:push`), open Online Store > Themes > the new theme > **Customize** and check:
     - Theme settings (the brush icon): contact details, FSSAI, the lab report link (upload the PDF in Content > Files and paste its link) and social links.
     - Home page > Hero: pick the product; optionally upload the video in Content > Files and choose it.
     Then click **Publish**.
+
+    The theme also ships `templates/robots.txt.liquid` (Shopify's rules plus a group welcoming AI search and assistant crawlers: GPTBot, ClaudeBot, PerplexityBot, Google-Extended and others) and `templates/page.llms.liquid`, a plain-text map of the store for AI assistants. Create a page titled "llms.txt" with handle `llms` and template `page.llms`; it is served at `/pages/llms`. Shopify serves its own `/llms.txt` (shopping instructions for agents), which cannot be replaced.
 15. **Apps.** Judge.me (reviews, then add its block to the product page), Shiprocket (couriers and tracking; put its tracking page in Header > "Track your order" link), Google & YouTube, Facebook & Instagram.
-16. **Search (Jaipur and Rajasthan).** Online Store > Preferences: home page title "Pure Desi Buffalo Ghee in Jaipur, Rajasthan | Farm Dip", a meta description naming Jaipur and Rajasthan, and `setup/social-share.png` (1200 x 628) as the social sharing image. Theme settings > Brand and contact > "Areas you serve" feeds `areaServed` in the structured data; the address there comes from Settings > General. After launch, verify farmdip.in in Google Search Console (Domain property, TXT record), submit `sitemap.xml`, import it into Bing Webmaster Tools, and set up a Google Business Profile with the same name, phone and address.
+16. **Search (Jaipur and Rajasthan).** Online Store > Preferences: home page title "Pure Desi Buffalo Ghee in Jaipur, Rajasthan | Farm Dip", a meta description naming Jaipur and Rajasthan, and `setup/social-share.jpg` (2400 x 1256, the 1200 x 628 shape) as the social sharing image. Theme settings > Brand and contact > "Areas you serve" feeds `areaServed` in the structured data; the address there comes from Settings > General. After launch, verify farmdip.in in Google Search Console (Domain property, TXT record), submit `sitemap.xml`, import it into Bing Webmaster Tools, and set up a Google Business Profile with the same name, phone and address.
 17. **Domain and launch.** Settings > Domains > Connect existing domain: an A record to `23.227.38.65` and a CNAME for `www` to `shops.myshopify.com`. Place test orders (online payment and COD), then remove the password in Online Store > Preferences.
 
 ## How the pieces map to the Next site

@@ -1,0 +1,52 @@
+{%- layout none -%}
+{%- comment -%}
+  llms.txt (https://llmstxt.org): a plain Markdown map of the store for AI assistants.
+  Served at /pages/llms (a page using this template). Shopify serves its own /llms.txt (shopping
+  instructions for agents), so this is the content map, linked from the sitemap like any page.
+  Built from live store data, so prices, posts and policies never drift.
+{%- endcomment -%}
+{%- assign product = all_products['pure-desi-buffalo-ghee'] -%}
+{%- assign blog = blogs['know-your-ghee'] -%}
+{%- capture base %}{{ request.origin }}{% endcapture -%}
+# {{ shop.name }}
+
+> {{ shop.description | default: 'Pure desi ghee made from buffalo milk, the bilona way. 100% natural, no preservatives or additives.' }}
+
+Key facts:
+- One product: pure desi ghee made from 100% natural buffalo milk{% if product %}, in {{ product.variants | map: 'title' | join: ', ' }} packs{% endif %}.
+- 100% natural. No preservatives, no additives, no artificial colours.
+- Made the traditional bilona way in eight steps: full-fat buffalo milk is heated slowly, set into dahi for 8 to 12 hours, churned until makkhan separates, washed in cold water, clarified into golden ghee, cooled and strained through muslin.
+- About {{ settings.milk_per_litre | default: '12 to 14' }} litres of buffalo milk go into each litre of ghee. Shelf life 12 months from packing.
+- Based in {{ shop.address.city }}, {{ shop.address.province }}, India{% if settings.area_served != blank %}. Serving {{ settings.area_served }}{% endif %}. Ships across India with cash on delivery.
+{%- if settings.fssai != blank %}
+- FSSAI licence number: {{ settings.fssai }}.
+{%- endif %}
+- Contact: phone and WhatsApp {{ settings.phone | default: shop.phone }}, email {{ settings.email | default: shop.email }}.
+
+## Product
+{%- if product %}
+- [{{ product.title }}]({{ base }}{{ product.url }}): {{ product.description | replace: '</p>', ' ' | strip_html | strip_newlines | truncatewords: 40 }} Packs: {% for v in product.variants %}{{ v.title }} ₹{{ v.price | money_without_currency | remove: '.00' }}{% unless forloop.last %}, {% endunless %}{% endfor %}. Prices include GST.
+{%- endif %}
+
+## Pages
+- [Shop]({{ base }}/collections/all): All pack sizes with prices.
+- [Lab reports]({{ base }}/pages/lab-reports): The purity test report and on-pack QR verification.
+- [How it's made]({{ base }}/pages/how-its-made): The eight bilona steps from buffalo milk to strained jar.
+- [Our story]({{ base }}/pages/about): Who we are and why we make ghee the way we ate it as children.
+- [FAQ]({{ base }}/pages/faq): Buffalo vs cow ghee, storage, smoke point, delivery and payment.
+- [Contact]({{ base }}/pages/contact): Phone, WhatsApp, email and address.
+- [Track your order]({{ base }}/pages/track-order): Delivery tracking.
+
+{%- if blog and blog.articles_count > 0 %}
+
+## Guides
+{%- for article in blog.articles %}
+- [{{ article.title }}]({{ base }}{{ article.url }}): {{ article.excerpt_or_content | replace: '</p>', ' ' | strip_html | strip_newlines | strip | truncatewords: 30 }}
+{%- endfor %}
+{%- endif %}
+
+## Policies
+- [Refund policy]({{ base }}/policies/refund-policy): Returns, refunds and the purity guarantee.
+- [Shipping policy]({{ base }}/policies/shipping-policy): Delivery areas, charges and times.
+- [Privacy policy]({{ base }}/policies/privacy-policy)
+- [Terms of service]({{ base }}/policies/terms-of-service)

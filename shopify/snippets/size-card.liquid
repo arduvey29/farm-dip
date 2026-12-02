@@ -35,14 +35,14 @@
 
   assign image = variant.featured_image | default: product.featured_image
   if compact
-    assign default_image_class = 'h-52 sm:h-56 lg:h-60'
+    assign default_image_class = 'mx-auto w-auto h-52 sm:h-56 lg:h-60 object-contain mask-x-from-78% mask-y-from-90% mix-blend-multiply'
   else
-    assign default_image_class = 'aspect-square sm:aspect-[4/5]'
+    assign default_image_class = 'w-full aspect-square sm:aspect-[4/5] object-cover'
   endif
   if image_class != blank
     assign default_image_class = image_class
   endif
-  assign img_class = 'w-full object-cover transition-transform duration-500 group-hover:scale-[1.05] ' | append: default_image_class
+  assign img_class = 'transition-transform duration-500 group-hover:scale-[1.05] ' | append: default_image_class
   assign loading = 'lazy'
   if eager
     assign loading = 'eager'

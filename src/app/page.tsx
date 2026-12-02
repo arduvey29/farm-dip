@@ -6,7 +6,6 @@ import { site } from "@/lib/site";
 import { graph, itemListLd, pageMetadata, webPageLd } from "@/lib/seo";
 import { SizeCard } from "@/components/product/SizeCard";
 import { GheeJourney } from "@/components/story/GheeJourney";
-import { GheeDrip } from "@/components/art/GheeDrip";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { SectionTitle } from "@/components/ui/Ornament";
@@ -64,7 +63,7 @@ export default function HomePage() {
               variant={v}
               eager={i < 2}
               compact
-              imageClassName="h-24 xs:h-28 sm:h-36 md:h-40 lg:h-44 xl:h-52 object-contain p-2"
+              imageClassName="mx-auto w-auto h-24 xs:h-28 sm:h-36 md:h-40 lg:h-44 xl:h-52 object-contain mask-x-from-78% mask-y-from-90% mix-blend-multiply"
             />
           ))}
 
@@ -93,7 +92,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Molten-gold band. Its bottom edge drips into the next section as you scroll. */}
+      {/* Molten-gold band of numbers. */}
       <section aria-label="Farm Dip in numbers" className="relative bg-ghee-400 text-ink-950">
         <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-7 pt-10 pb-12 lg:grid-cols-4 lg:pt-14 lg:pb-16">
           {numbers.map((n) => (
@@ -103,7 +102,6 @@ export default function HomePage() {
             </div>
           ))}
         </dl>
-        <GheeDrip />
       </section>
 
       <GheeJourney />

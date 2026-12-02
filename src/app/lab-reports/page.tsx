@@ -9,7 +9,6 @@ import { Faq } from "@/components/ui/Faq";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Icon } from "@/components/ui/Icon";
 import { GheeDropMark } from "@/components/ui/Ornament";
-import { GheeDrip } from "@/components/art/GheeDrip";
 import { GheeJar } from "@/components/art/GheeJar";
 import { LogoMark } from "@/components/layout/Logo";
 
@@ -292,7 +291,7 @@ export default function LabReportsPage() {
         </div>
       </section>
 
-      {/* Signature Ghee Numbers Ribbon with Molten Ghee Drip */}
+      {/* Signature Ghee Numbers Ribbon */}
       <section aria-label="Key purity metrics" className="relative bg-ghee-400 text-ink-950">
         <dl className="wrap grid grid-cols-2 gap-x-6 gap-y-7 pt-10 pb-14 sm:grid-cols-4 lg:pt-12 lg:pb-16">
           {[
@@ -307,11 +306,10 @@ export default function LabReportsPage() {
             </div>
           ))}
         </dl>
-        <GheeDrip />
       </section>
 
       {/* PHYSICAL JAR + QR CODE VERIFICATION: Visual, Low-Text */}
-      <section className="wrap pt-28 pb-16 lg:pt-36 lg:pb-24" aria-labelledby="qr-heading">
+      <section className="wrap pt-16 pb-16 lg:pt-24 lg:pb-24" aria-labelledby="qr-heading">
         <div className="rounded-3xl border-2 border-line bg-milk p-6 shadow-sm sm:p-10 lg:p-12">
           <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center">
             {/* Visual Jar + Scannable QR */}

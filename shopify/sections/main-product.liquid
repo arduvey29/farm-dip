@@ -65,13 +65,21 @@
   </div>
 
   <section class="wrap grid gap-8 pt-6 pb-14 lg:grid-cols-2 lg:gap-14">
-    {%- comment -%} Gallery {%- endcomment -%}
+    {%- comment -%}
+      Gallery. Each size has its own photos: a photo whose alt text names a size ("500 ml jar", "1 L jar",
+      "5 L jar") shows only while that size is chosen; others (the nutrition chart) show for every size.
+    {%- endcomment -%}
     <div class="lg:sticky lg:top-24 lg:self-start">
       <div class="flex flex-col-reverse gap-3 md:flex-row">
         {%- if product.images.size > 1 -%}
           <ul class="scrollbar-none flex gap-3 overflow-x-auto md:w-20 md:flex-col md:overflow-visible" aria-label="{{ product.title | escape }} images">
             {%- for image in product.images -%}
-              <li class="shrink-0">
+              {%- assign size = '' -%}
+              {%- for v in product.variants -%}
+                {%- assign tag = v.title | append: ' jar' -%}
+                {%- if image.alt contains tag -%}{%- assign size = v.title -%}{%- endif -%}
+              {%- endfor -%}
+              <li class="shrink-0"{% if size != blank %} data-size="{{ size | escape }}"{% if size != current.title %} hidden{% endif %}{% endif %}>
                 <button type="button" data-thumb data-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: product.title | escape }}" aria-label="Show image {{ forloop.index }}" aria-current="{% if image.src == main_image.src %}true{% else %}false{% endif %}" class="block overflow-hidden rounded-xl border-2 border-transparent bg-oat hover:border-ink-200 aria-[current=true]:border-ink-900">
                   {{ image | image_url: width: 160 | image_tag: alt: '', class: 'size-16 object-cover md:size-[4.5rem]', loading: 'lazy' }}
                 </button>
@@ -236,14 +244,15 @@
 
     <aside class="space-y-8">
       <div class="rounded-3xl border border-line p-6">
-        <h2 class="text-xl font-semibold">Nutrition per 100 g</h2>
-        <p class="text-sm text-ink-700">Typical values for pure ghee</p>
-        <table class="table-ghee mt-4">
-          <caption class="sr-only">Nutrition information per 100 grams</caption>
+        <h2 class="text-xl font-semibold">Nutrition information</h2>
+        <p class="text-sm text-ink-700">Typical values from the label, the same for every size</p>
+        <table class="table-ghee mt-4 text-sm tabular-nums">
+          <caption class="sr-only">Nutrition information per 100 grams and per tablespoon</caption>
+          <thead><tr><th scope="col">Nutrient</th><th scope="col" class="text-right whitespace-nowrap">Per 100 g</th><th scope="col" class="text-right whitespace-nowrap">Per tbsp (14 g)</th></tr></thead>
           <tbody>
             {%- for block in section.blocks -%}
               {%- if block.type == 'nutrition' -%}
-                <tr {{ block.shopify_attributes }}><th scope="row" class="!font-normal">{{ block.settings.label }}</th><td class="text-right font-semibold">{{ block.settings.value }}</td></tr>
+                <tr {{ block.shopify_attributes }}><th scope="row" class="!font-normal{% if block.settings.sub %} !pl-6 text-ink-700{% endif %}">{{ block.settings.label }}</th><td class="text-right font-semibold whitespace-nowrap">{{ block.settings.value }}</td><td class="text-right whitespace-nowrap text-ink-700">{{ block.settings.per_tbsp }}</td></tr>
               {%- endif -%}
             {%- endfor -%}
           </tbody>
@@ -325,7 +334,7 @@
     { "type": "fact", "name": "Fact (At a glance)", "settings": [ { "type": "text", "id": "label", "label": "Label" }, { "type": "text", "id": "value", "label": "Value" } ] },
     { "type": "highlight", "name": "Reason to choose it", "settings": [ { "type": "text", "id": "text", "label": "Text" } ] },
     { "type": "use", "name": "Way to use it", "settings": [ { "type": "text", "id": "text", "label": "Text" } ] },
-    { "type": "nutrition", "name": "Nutrition row", "settings": [ { "type": "text", "id": "label", "label": "Nutrient" }, { "type": "text", "id": "value", "label": "Per 100 g" } ] },
+    { "type": "nutrition", "name": "Nutrition row", "settings": [ { "type": "text", "id": "label", "label": "Nutrient" }, { "type": "text", "id": "value", "label": "Per 100 g" }, { "type": "text", "id": "per_tbsp", "label": "Per tablespoon (14 g)" }, { "type": "checkbox", "id": "sub", "label": "Indent (part of total fat)", "default": false } ] },
     { "type": "faq", "name": "Question", "settings": [ { "type": "text", "id": "question", "label": "Question" }, { "type": "richtext", "id": "answer", "label": "Answer" } ] }
   ]
 }

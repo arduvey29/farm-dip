@@ -48,7 +48,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
       <section className="wrap grid gap-8 pt-6 pb-14 lg:grid-cols-2 lg:gap-14">
         <div className="lg:sticky lg:top-24 lg:self-start">
-          <ProductGallery images={product.images} name={product.name} />
+          <ProductGallery images={product.images} name={product.name} defaultVariant={product.defaultVariant} />
         </div>
 
         <div>
@@ -116,17 +116,29 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
 
         <aside className="space-y-8">
           <div className="rounded-3xl border border-line p-6">
-            <h2 className="text-xl font-semibold">Nutrition per 100 g</h2>
-            <p className="text-sm text-ink-700">Typical values for pure ghee</p>
-            <table className="table-ghee mt-4">
-              <caption className="sr-only">Nutrition information per 100 grams</caption>
+            <h2 className="text-xl font-semibold">Nutrition information</h2>
+            <p className="text-sm text-ink-700">Typical values from the label, the same for every size</p>
+            <table className="table-ghee mt-4 text-sm tabular-nums">
+              <caption className="sr-only">Nutrition information per 100 grams and per tablespoon</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Nutrient</th>
+                  <th scope="col" className="text-right whitespace-nowrap">
+                    Per 100 g
+                  </th>
+                  <th scope="col" className="text-right whitespace-nowrap">
+                    Per tbsp (14 g)
+                  </th>
+                </tr>
+              </thead>
               <tbody>
                 {gheeNutrition.map((n) => (
                   <tr key={n.label}>
-                    <th scope="row" className="!font-normal">
+                    <th scope="row" className={`!font-normal ${n.sub ? "!pl-6 text-ink-700" : ""}`}>
                       {n.label}
                     </th>
-                    <td className="text-right font-semibold">{n.value}</td>
+                    <td className="text-right font-semibold whitespace-nowrap">{n.value}</td>
+                    <td className="text-right whitespace-nowrap text-ink-700">{n.perTbsp}</td>
                   </tr>
                 ))}
               </tbody>

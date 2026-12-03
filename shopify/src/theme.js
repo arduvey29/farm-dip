@@ -161,6 +161,8 @@ $$("[data-product]").forEach((root) => {
       b.disabled = !v.available;
       if (b.dataset.soldOut && b.dataset.add) b.textContent = v.available ? b.dataset.add : b.dataset.soldOut;
     });
+    // Show this size's photos (and the ones shared by every size), then its main photo.
+    $$("[data-size]", root).forEach((li) => (li.hidden = li.dataset.size !== v.title));
     if (v.image) showImage(v.image, v.image_alt);
     // The milk behind the chosen pack, counted up in 5-litre cans.
     const litres = (v.volume_ml / 1000) * litresPerLitre;

@@ -2,24 +2,31 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import type { ProductImage } from "@/data/types";
 
 export const VARIANT_EVENT = "pdp:variant-image";
 
-export function ProductGallery({ images, name }: { images: { src: string; alt: string }[]; name: string }) {
-  const [active, setActive] = useState(0);
+export type VariantImageDetail = { id: string; image: string };
 
-  // The purchase panel announces the selected pack's image (e.g. 500 ml jar vs 5 L jar).
+/** Shows the photos of the chosen size, plus those that belong to every size (the nutrition chart). */
+export function ProductGallery({ images: all, name, defaultVariant }: { images: ProductImage[]; name: string; defaultVariant: string }) {
+  const [size, setSize] = useState(defaultVariant);
+  const [active, setActive] = useState(0);
+  const images = all.filter((img) => !img.variant || img.variant === size);
+
+  // The purchase panel announces the chosen pack; open on that pack's main photo.
   useEffect(() => {
     const onVariant = (e: Event) => {
-      const src = (e as CustomEvent<string>).detail;
-      const i = images.findIndex((img) => img.src === src);
-      if (i >= 0) setActive(i);
+      const { id, image } = (e as CustomEvent<VariantImageDetail>).detail;
+      const shown = all.filter((img) => !img.variant || img.variant === id);
+      setSize(id);
+      setActive(Math.max(0, shown.findIndex((img) => img.src === image)));
     };
     window.addEventListener(VARIANT_EVENT, onVariant);
     return () => window.removeEventListener(VARIANT_EVENT, onVariant);
-  }, [images]);
+  }, [all]);
 
-  const current = images[active];
+  const current = images[active] ?? images[0];
 
   return (
     <div className="flex flex-col-reverse gap-3 md:flex-row">

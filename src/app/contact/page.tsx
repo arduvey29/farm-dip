@@ -27,7 +27,7 @@ export default function ContactPage() {
             <span className="size-1.5 rounded-full bg-pasture-700" />
             <span>Customer Care & Farm Support</span>
             <span className="text-line">•</span>
-            <span className="text-ink-500">Rohtak, Haryana</span>
+            <span className="text-ink-500">{site.address.locality}, {site.address.region}</span>
           </div>
 
           <h1 className="mt-1.5 font-display text-3xl font-semibold leading-tight text-ink-950 sm:text-4xl lg:text-[2.6rem]">

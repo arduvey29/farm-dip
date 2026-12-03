@@ -33,7 +33,7 @@ ${products.map((p) => `- [${p.name}](${absoluteUrl(`/products/${p.slug}`)}): ${p
 - [Buy Buffalo Ghee (Shop)](${absoluteUrl("/shop")}): Compare 500 ml, 1 L and 5 L jars with prices and kitchen guidance.
 - [Independent Lab Reports](${absoluteUrl("/lab-reports")}): Official purity test certificates, RM value (32.4), and on-pack QR verification.
 - [How It's Made](${absoluteUrl("/how-its-made")}): The 8 traditional bilona steps from fresh buffalo milk to strained jar.
-- [Our Story](${absoluteUrl("/about")}): Who we are, our farm in Rohtak, and why we make ghee the way we ate it as children.
+- [Our Story](${absoluteUrl("/about")}): Who we are, and why we make ghee the way we ate it as children.
 - [Frequently Asked Questions](${absoluteUrl("/faq")}): Searchable database covering buffalo vs cow ghee, lactose, smoke point, delivery, and storage.
 - [Contact Support](${absoluteUrl("/contact")}): Direct WhatsApp, phone, email, and farm location map.
 - [Track Your Order](${absoluteUrl("/track-order")}): Live tracking for shipped parcels across India.

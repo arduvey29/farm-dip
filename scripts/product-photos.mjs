@@ -1,14 +1,18 @@
 /*
   Turns the original product photos into web images for the site and the Shopify store.
 
-  Run: node scripts/product-photos.mjs "D:/Downloads/ghee-pics"
+  Run once per folder of originals; each run makes the photos whose files are in that folder:
+    node scripts/product-photos.mjs "D:/Downloads/ghee-pics"            (1 L jar)
+    node scripts/product-photos.mjs "D:/Downloads/Farm_Dip_5L_500mL"    (500 ml and 5 L jars)
 
   Studio shots (grey backdrop) are white-balanced to a warm off-white, scaled so the jar is the same
   size in every frame, and placed on a 1600 x 1920 (5:6) canvas with room around the jar, so the
   square crop on phone size cards never cuts the lid. Outdoor shots are cropped to 5:6 around the jar.
+  The 500 ml and 5 L shots are fitted whole into a 1000 x 1200 (5:6) frame; their file names start with
+  photo-500- and photo-5l-, which is how the product gallery groups photos by size.
   The originals are not committed (about 40 MB); only these outputs are.
 */
-import { mkdirSync } from "node:fs";
+import { existsSync, mkdirSync } from "node:fs";
 import { join, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
@@ -42,6 +46,27 @@ const outdoor = [
   { file: "WhatsApp Image 2026-12-02 at 10.10.24 PM (1).jpeg", out: "photo-log-2", cy: 0.5 },
 ];
 
+/* 500 ml and 5 L shots, fitted whole into 1000 x 1200. balance: white-balance a plain backdrop like the studio shots.
+   mirror: the scene behind is extended by mirroring it (softly blurred) rather than smearing its edges.
+   cover: fill the frame and crop instead (close-ups, where the edges do not matter); cy: where the crop sits, 0 top to 1 bottom.
+   shrink: scale the photo down inside the frame, so on the size cards the 500 ml jar reads smaller than the 1 L. */
+const fitted = [
+  { file: "500mL (1).png", out: "photo-500-front", balance: true, shrink: 0.8 },
+  { file: "500mL (3).png", out: "photo-500-brass" },
+  { file: "500mL (6).png", out: "photo-500-lid", balance: true },
+  { file: "500mL (4).png", out: "photo-500-kitchen" },
+  { file: "500mL (5).png", out: "photo-500-label" },
+  { file: "500mL (2).png", out: "photo-500-back", balance: true },
+  { file: "5L (1).jpg", out: "photo-5l-front", balance: true },
+  { file: "5L (6).jpg", out: "photo-5l-kitchen", mirror: true },
+  { file: "5L (2).jpg", out: "photo-5l-angle", balance: true },
+  { file: "5L (7).jpg", out: "photo-5l-garden", mirror: true },
+  { file: "5L (4).jpg", out: "photo-5l-lid", balance: true },
+  { file: "5L (5).jpg", out: "photo-5l-label", cover: true, cy: 0.3 },
+  { file: "5L (8).jpg", out: "photo-5l-back", balance: true },
+];
+const has = (file) => existsSync(join(src, file));
+
 async function save(img, name) {
   const buf = await img.jpeg({ quality: 84, mozjpeg: true, chromaSubsampling: "4:4:4" }).toBuffer();
   for (const d of outDirs) await sharp(buf).toFile(join(d, `${name}.jpg`));
@@ -65,24 +90,14 @@ async function backdrop(buf) {
   return sum.map((s) => s / n);
 }
 
-for (const s of studio) {
-  let upright = await sharp(join(src, s.file)).rotate().resize({ width: 2600, height: 2600, fit: "inside", withoutEnlargement: true }).png().toBuffer();
-  if (s.turn) upright = await sharp(upright).rotate(s.turn).png().toBuffer(); // the lid shot is turned so the badge reads upright
-  const meta = await sharp(upright).metadata();
-  const bg = await backdrop(upright);
-  const gain = BACKDROP.map((t, i) => t / bg[i]);
-  const scale = s.jar / (s.h * meta.height);
-  const w = Math.round(meta.width * scale);
-  const h = Math.round(meta.height * scale);
-  const balanced = await sharp(upright).resize(w, h, { kernel: "lanczos3" }).linear(gain, [0, 0, 0]).toBuffer();
-  // Where the jar centre lands on the canvas; extend the backdrop (edge pixels repeated) wherever the photo falls short.
-  const left = Math.round(W / 2 - s.cx * w);
-  const top = Math.round(H * 0.51 - s.cy * h);
+/* Puts a w x h photo at (left, top) on a W x H canvas. Wherever the photo falls short, the backdrop is
+   extended: edge pixels repeated outwards and heavily blurred, with the photo's edges feathered into it. */
+async function place(balanced, w, h, left, top, W, H, { extendWith = "copy", blur = 70 } = {}) {
   const pad = { left: Math.max(0, left), top: Math.max(0, top), right: Math.max(0, W - left - w), bottom: Math.max(0, H - top - h) };
   const crop = { left: Math.max(0, -left), top: Math.max(0, -top), width: W, height: H };
   // Under the photo: the same photo with its edges repeated outwards and heavily blurred, so the added
   // backdrop has the photo's own light. On top: the photo itself, its edges feathered into that.
-  const under = await sharp(await sharp(balanced).extend({ ...pad, extendWith: "copy" }).toBuffer()).extract(crop).blur(70).toBuffer();
+  const under = await sharp(await sharp(balanced).extend({ ...pad, extendWith }).toBuffer()).extract(crop).blur(blur).toBuffer();
   const vis = { left: crop.left, top: crop.top };
   vis.width = Math.min(w, W - left) - vis.left;
   vis.height = Math.min(h, H - top) - vis.top;
@@ -96,11 +111,27 @@ for (const s of studio) {
   const maskSvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${vis.width}" height="${vis.height}"><rect width="100%" height="100%" fill="#000"/><filter id="f" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="${f / 2}"/></filter><rect x="${x0}" y="${y0}" width="${x1 - x0}" height="${y1 - y0}" fill="#fff" filter="url(#f)"/></svg>`;
   const mask = await sharp(Buffer.from(maskSvg)).resize(vis.width, vis.height).extractChannel(0).toBuffer();
   const feathered = await sharp(visible).removeAlpha().joinChannel(mask).png().toBuffer();
-  const img = await sharp(under).composite([{ input: feathered, left: Math.max(0, left), top: Math.max(0, top) }]).toBuffer();
+  return sharp(under).composite([{ input: feathered, left: Math.max(0, left), top: Math.max(0, top) }]).toBuffer();
+}
+
+for (const s of studio.filter((x) => has(x.file))) {
+  let upright = await sharp(join(src, s.file)).rotate().resize({ width: 2600, height: 2600, fit: "inside", withoutEnlargement: true }).png().toBuffer();
+  if (s.turn) upright = await sharp(upright).rotate(s.turn).png().toBuffer(); // the lid shot is turned so the badge reads upright
+  const meta = await sharp(upright).metadata();
+  const bg = await backdrop(upright);
+  const gain = BACKDROP.map((t, i) => t / bg[i]);
+  const scale = s.jar / (s.h * meta.height);
+  const w = Math.round(meta.width * scale);
+  const h = Math.round(meta.height * scale);
+  const balanced = await sharp(upright).resize(w, h, { kernel: "lanczos3" }).linear(gain, [0, 0, 0]).toBuffer();
+  // Where the jar centre lands on the canvas.
+  const left = Math.round(W / 2 - s.cx * w);
+  const top = Math.round(H * 0.51 - s.cy * h);
+  const img = await place(balanced, w, h, left, top, W, H);
   await save(sharp(img).sharpen({ sigma: 0.6 }), s.out);
 }
 
-for (const o of outdoor) {
+for (const o of outdoor.filter((x) => has(x.file))) {
   const upright = await sharp(join(src, o.file)).rotate().toBuffer();
   const meta = await sharp(upright).metadata();
   const cw = meta.width;
@@ -108,4 +139,30 @@ for (const o of outdoor) {
   const top = Math.min(meta.height - ch, Math.max(0, Math.round(o.cy * meta.height - ch / 2)));
   const img = sharp(upright).extract({ left: 0, top, width: cw, height: ch }).resize(1000, 1200, { kernel: "lanczos3" }).modulate({ brightness: 1.03 });
   await save(img, o.out);
+}
+
+for (const p of fitted.filter((x) => has(x.file))) {
+  const FW = 1000;
+  const FH = 1200;
+  const upright = await sharp(join(src, p.file)).rotate().png().toBuffer();
+  const meta = await sharp(upright).metadata();
+  const scale = p.cover ? Math.max(FH / meta.height, FW / meta.width) : (FH * (p.shrink ?? 1)) / meta.height;
+  const w = Math.round(meta.width * scale);
+  let gain = [1, 1, 1];
+  if (p.balance) {
+    const bg = await backdrop(upright);
+    gain = BACKDROP.map((t, i) => Math.min(1.25, t / bg[i]));
+  }
+  const h = Math.round(meta.height * scale);
+  let fit = await sharp(upright).resize(w, h, { kernel: "lanczos3" }).linear(gain, [0, 0, 0]).toBuffer();
+  let fw = w;
+  if (w > FW) {
+    fit = await sharp(fit).extract({ left: Math.round((w - FW) / 2), top: 0, width: FW, height: h }).toBuffer();
+    fw = FW;
+  }
+  if (h > FH) fit = await sharp(fit).extract({ left: 0, top: Math.round((h - FH) * (p.cy ?? 0.5)), width: fw, height: FH }).toBuffer();
+  const opts = p.mirror ? { extendWith: "mirror", blur: 14 } : {};
+  const fh = Math.min(h, FH);
+  const img = fw < FW || fh < FH ? await place(fit, fw, fh, Math.round((FW - fw) / 2), Math.round((FH - fh) / 2), FW, FH, opts) : fit;
+  await save(sharp(img).sharpen({ sigma: 0.6 }), p.out);
 }

@@ -9,7 +9,7 @@ import { useCart } from "@/components/cart/CartProvider";
 import { QtyStepper } from "@/components/cart/CartLines";
 import { Icon } from "@/components/ui/Icon";
 import { MilkMath } from "./MilkMath";
-import { VARIANT_EVENT } from "./ProductGallery";
+import { VARIANT_EVENT, type VariantImageDetail } from "./ProductGallery";
 
 type Props = {
   slug: string;
@@ -42,7 +42,7 @@ export function PurchasePanel({ slug, name, variants, defaultVariant, milk }: Pr
   // Show the matching image (e.g. jar) when arriving on a ?pack= link.
   useEffect(() => {
     const v = variants.find((x) => x.id === validUrlPack);
-    if (v) window.dispatchEvent(new CustomEvent(VARIANT_EVENT, { detail: v.image }));
+    if (v) window.dispatchEvent(new CustomEvent<VariantImageDetail>(VARIANT_EVENT, { detail: { id: v.id, image: v.image } }));
   }, [validUrlPack, variants]);
 
   // Mobile sticky bar appears once the main buttons scroll out of view.
@@ -59,7 +59,7 @@ export function PurchasePanel({ slug, name, variants, defaultVariant, milk }: Pr
     const url = new URL(window.location.href);
     url.searchParams.set("pack", v.id);
     window.history.replaceState(null, "", url);
-    window.dispatchEvent(new CustomEvent(VARIANT_EVENT, { detail: v.image }));
+    window.dispatchEvent(new CustomEvent<VariantImageDetail>(VARIANT_EVENT, { detail: { id: v.id, image: v.image } }));
   }
 
   function line() {

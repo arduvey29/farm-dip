@@ -29,7 +29,8 @@ export type Product = {
   highlights: string[];
   /** "At a glance" facts. Rendered as a definition list: easy for shoppers to scan and for AI to quote. */
   facts: { label: string; value: string }[];
-  images: { src: string; alt: string }[];
+  /** variant: the size a photo shows (a Variant id); photos without one, like the nutrition chart, show for every size. */
+  images: ProductImage[];
   variants: Variant[];
   defaultVariant: string;
   ingredients: string;
@@ -83,3 +84,5 @@ export type Post = {
   relatedProducts: string[];
   keywords: string[];
 };
+
+export type ProductImage = { src: string; alt: string; variant?: string };

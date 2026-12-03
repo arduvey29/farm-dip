@@ -98,7 +98,7 @@ export function CreativeContactForm() {
           Thank you{name ? `, ${name}` : ""}!
         </h3>
         <p className="mx-auto mt-2 max-w-sm text-sm leading-relaxed text-ink-600">
-          We have received your message. Our team in Rohtak will review it and reply within one working day.
+          We have received your message. Our team in Jaipur will review it and reply within one working day.
         </p>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
           <button

@@ -45,16 +45,16 @@ export const site = {
   },
 
   address: {
-    street: "Village Road",
-    locality: "Rohtak",
-    region: "Haryana",
-    isoRegion: "IN-HR",
-    postalCode: "124001",
+    street: "C-1/47, Sector 1, Chitrakoot, Vaishali Nagar",
+    locality: "Jaipur",
+    region: "Rajasthan",
+    isoRegion: "IN-RJ",
+    postalCode: "302021",
     country: "IN",
     countryName: "India",
   },
-  // Farm location, used for Place/GeoCoordinates structured data.
-  geo: { latitude: 28.8955, longitude: 76.6066 },
+  // Jaipur, near the address above (approximate), used for Place/GeoCoordinates structured data.
+  geo: { latitude: 26.9, longitude: 75.74 },
 
   legal: {
     fssai: "22226067009895",

@@ -144,63 +144,81 @@
           "type": "nutrition",
           "settings": {
             "label": "Energy",
-            "value": "900 kcal"
+            "value": "898.74 kcal",
+            "per_tbsp": "126 kcal",
+            "sub": false
           }
         },
         "nutrition-2": {
           "type": "nutrition",
           "settings": {
-            "label": "Total fat",
-            "value": "99.8 g"
+            "label": "Energy from fat",
+            "value": "898.74 kcal",
+            "per_tbsp": "126 kcal",
+            "sub": false
           }
         },
         "nutrition-3": {
           "type": "nutrition",
           "settings": {
-            "label": "Saturated fat",
-            "value": "68.0 g"
+            "label": "Total fat",
+            "value": "99.86 g",
+            "per_tbsp": "14.0 g",
+            "sub": false
           }
         },
         "nutrition-4": {
           "type": "nutrition",
           "settings": {
-            "label": "Monounsaturated fat",
-            "value": "27.5 g"
+            "label": "Saturated fat",
+            "value": "68.04 g",
+            "per_tbsp": "9.5 g",
+            "sub": true
           }
         },
         "nutrition-5": {
           "type": "nutrition",
           "settings": {
-            "label": "Polyunsaturated fat",
-            "value": "3.2 g"
+            "label": "Monounsaturated fat",
+            "value": "28.06 g",
+            "per_tbsp": "3.9 g",
+            "sub": true
           }
         },
         "nutrition-6": {
           "type": "nutrition",
           "settings": {
-            "label": "Trans fat (added)",
-            "value": "0 g"
+            "label": "Polyunsaturated fat",
+            "value": "2.35 g",
+            "per_tbsp": "0.3 g",
+            "sub": true
           }
         },
         "nutrition-7": {
           "type": "nutrition",
           "settings": {
-            "label": "Cholesterol",
-            "value": "256 mg"
+            "label": "Trans fat",
+            "value": "1.41 g",
+            "per_tbsp": "0.2 g",
+            "sub": true
           }
         },
         "nutrition-8": {
           "type": "nutrition",
           "settings": {
-            "label": "Carbohydrate",
-            "value": "0 g"
+            "label": "Cholesterol",
+            "value": "213.78 mg",
+            "per_tbsp": "30 mg",
+            "sub": false
           }
         },
         "nutrition-9": {
           "type": "nutrition",
           "settings": {
-            "label": "Protein",
-            "value": "0 g"
+            "label": "Vitamin A",
+            "value": "528.30 mcg",
+            "per_tbsp": "74 mcg",
+            "sub": false
           }
         },
         "faq-1": {

@@ -3,22 +3,21 @@ import { asset } from "@/lib/assets";
 
 /*
   The catalogue: one ghee, Farm Dip Pure Desi Ghee made from buffalo milk, in three sizes.
-  Prices are the brand's own. Photos come from scripts/product-photos.mjs and show the 1 L glass jar,
-  which the 500 ml card also uses (same jar and label); the 5 L dolchi is still drawn art
-  (scripts/generate-placeholders.mjs) until it is photographed. Bump ASSET_VERSION when any change.
+  Prices are the brand's own. Photos come from scripts/product-photos.mjs: each size has its own set of
+  glass-jar photos, and the gallery shows the set for the chosen size plus the nutrition chart.
+  Bump ASSET_VERSION when any change.
   In Shopify this becomes one product with three variants; see SHOPIFY.md.
 */
 
 const SLUG = "pure-desi-buffalo-ghee";
-const img = (name: string) => asset(`/images/products/${SLUG}/${name}.svg`);
 const photo = (name: string) => asset(`/images/products/${SLUG}/photo-${name}.jpg`);
 
 // MRPs, SKUs and packaging from the team's product update (syAnasali, 2026-11-07).
 // The MRP shown struck through must match the MRP printed on the pack (Legal Metrology rules).
 const variants: Variant[] = [
-  { id: "500-ml", label: "500 ml", volumeMl: 500, price: 1350, mrp: 1699, sku: "FD-BUF-500", packaging: "Jar", inStock: true, image: photo("front") },
+  { id: "500-ml", label: "500 ml", volumeMl: 500, price: 1350, mrp: 1699, sku: "FD-BUF-500", packaging: "Jar", inStock: true, image: photo("500-front") },
   { id: "1-l", label: "1 L", volumeMl: 1000, price: 2210, mrp: 2799, sku: "FD-BUF-1000", packaging: "Jar", inStock: true, image: photo("front") },
-  { id: "5-l", label: "5 L", volumeMl: 5000, price: 9900, mrp: 12499, sku: "FD-BUF-5000", packaging: "Jar", inStock: true, image: img("dolchi"), bestValue: true },
+  { id: "5-l", label: "5 L", volumeMl: 5000, price: 9900, mrp: 12499, sku: "FD-BUF-5000", packaging: "Jar", inStock: true, image: photo("5l-front"), bestValue: true },
 ];
 
 export const products: Product[] = [
@@ -56,15 +55,29 @@ export const products: Product[] = [
       { label: "Shelf life", value: "12 months from packing" },
       { label: "Packed in", value: "Airtight food-grade jars with freshness seal (500 ml, 1 L, 5 L)" },
     ],
+    // Alt texts name the size ("1 L jar", "500 ml jar", "5 L jar"); the Shopify gallery groups photos by that.
     images: [
-      { src: photo("front"), alt: "Farm Dip pure desi buffalo ghee in a 1 L glass jar with a gold lid" },
-      { src: photo("log"), alt: "Jar of Farm Dip buffalo ghee on a tree stump outdoors" },
-      { src: photo("angle"), alt: "Farm Dip ghee jar from above, showing the creamy white ghee and the badge on the lid" },
-      { src: photo("back"), alt: "Back of the Farm Dip jar: from the heart of our farms to your home, pure goodness in every spoon" },
-      { src: photo("stone"), alt: "Farm Dip buffalo ghee jar on a stone among dry herbs" },
-      { src: photo("lid"), alt: "Farm Dip lid with the farmer resting under a banyan tree" },
-      { src: photo("leaves"), alt: "Farm Dip buffalo ghee jar resting on dry leaves" },
-      { src: img("dolchi"), alt: "5 litre steel dolchi of Farm Dip buffalo ghee" },
+      { variant: "1-l", src: photo("front"), alt: "Farm Dip pure desi buffalo ghee, 1 L jar with a gold lid" },
+      { variant: "1-l", src: photo("log"), alt: "Farm Dip buffalo ghee 1 L jar on a tree stump outdoors" },
+      { variant: "1-l", src: photo("angle"), alt: "Farm Dip 1 L jar from above, showing the creamy white ghee and the badge on the lid" },
+      { variant: "1-l", src: photo("back"), alt: "Back of the Farm Dip 1 L jar: from the heart of our farms to your home, pure goodness in every spoon" },
+      { variant: "1-l", src: photo("stone"), alt: "Farm Dip buffalo ghee 1 L jar on a stone among dry herbs" },
+      { variant: "1-l", src: photo("lid"), alt: "Farm Dip 1 L jar lid with the farmer resting under a banyan tree" },
+      { variant: "1-l", src: photo("leaves"), alt: "Farm Dip buffalo ghee 1 L jar resting on dry leaves" },
+      { variant: "500-ml", src: photo("500-front"), alt: "Farm Dip pure desi buffalo ghee, 500 ml jar with a gold lid" },
+      { variant: "500-ml", src: photo("500-brass"), alt: "Farm Dip 500 ml jar outdoors beside a brass milk can and a bowl of ghee" },
+      { variant: "500-ml", src: photo("500-lid"), alt: "Farm Dip 500 ml jar from above, with the badge on the lid" },
+      { variant: "500-ml", src: photo("500-kitchen"), alt: "Farm Dip 500 ml jar on a kitchen board with a spoon of ghee" },
+      { variant: "500-ml", src: photo("500-label"), alt: "Label of the Farm Dip 500 ml jar: 100% natural, rich in vitamins, no preservatives" },
+      { variant: "500-ml", src: photo("500-back"), alt: "Side of the Farm Dip 500 ml jar with the nutrition panel" },
+      { variant: "5-l", src: photo("5l-front"), alt: "Farm Dip pure desi buffalo ghee, 5 L jar with a gold lid" },
+      { variant: "5-l", src: photo("5l-kitchen"), alt: "Farm Dip 5 L jar in the kitchen beside a brass bowl of ghee" },
+      { variant: "5-l", src: photo("5l-angle"), alt: "Farm Dip 5 L jar from the side" },
+      { variant: "5-l", src: photo("5l-garden"), alt: "Farm Dip 5 L jar on a stone in the garden" },
+      { variant: "5-l", src: photo("5l-lid"), alt: "Farm Dip 5 L jar from above, with the badge on the lid" },
+      { variant: "5-l", src: photo("5l-label"), alt: "Label of the Farm Dip 5 L jar: pure desi ghee, rich, natural, healthy" },
+      { variant: "5-l", src: photo("5l-back"), alt: "Back of the Farm Dip 5 L jar with the nutrition panel" },
+      { src: asset(`/images/products/${SLUG}/nutrition-chart.jpg`), alt: "Nutrition information for Farm Dip buffalo ghee, per 100 g and per tablespoon" },
     ],
     variants,
     defaultVariant: "1-l",
@@ -116,17 +129,21 @@ export const products: Product[] = [
   },
 ];
 
-/** Typical values per 100 g for pure buffalo ghee, from the team's product update. Confirm against your own lab report. */
+/**
+ * Nutrition from the printed Farm Dip label (Farm Dip Ghee.cdr, 2026-12-03). The label heads the panel
+ * "Serving size 1 Tbsp (14 g)", but the figures are per 100 g (99.86 g of fat cannot fit in 14 g),
+ * so they are shown per 100 g here, with a tablespoon worked out from them.
+ */
 export const gheeNutrition = [
-  { label: "Energy", value: "900 kcal" },
-  { label: "Total fat", value: "99.8 g" },
-  { label: "Saturated fat", value: "68.0 g" },
-  { label: "Monounsaturated fat", value: "27.5 g" },
-  { label: "Polyunsaturated fat", value: "3.2 g" },
-  { label: "Trans fat (added)", value: "0 g" },
-  { label: "Cholesterol", value: "256 mg" },
-  { label: "Carbohydrate", value: "0 g" },
-  { label: "Protein", value: "0 g" },
+  { label: "Energy", value: "898.74 kcal", perTbsp: "126 kcal" },
+  { label: "Energy from fat", value: "898.74 kcal", perTbsp: "126 kcal" },
+  { label: "Total fat", value: "99.86 g", perTbsp: "14.0 g" },
+  { label: "Saturated fat", value: "68.04 g", perTbsp: "9.5 g", sub: true },
+  { label: "Monounsaturated fat", value: "28.06 g", perTbsp: "3.9 g", sub: true },
+  { label: "Polyunsaturated fat", value: "2.35 g", perTbsp: "0.3 g", sub: true },
+  { label: "Trans fat", value: "1.41 g", perTbsp: "0.2 g", sub: true },
+  { label: "Cholesterol", value: "213.78 mg", perTbsp: "30 mg" },
+  { label: "Vitamin A", value: "528.30 mcg", perTbsp: "74 mcg" },
 ];
 
 /** The store sells one ghee. Pages that link to "the product" use this. */

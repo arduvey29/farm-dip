@@ -82,7 +82,7 @@ const add = (more) => {
 };
 add(blocks(product.highlights, "highlight", (text) => ({ text })));
 add(blocks(product.uses, "use", (text) => ({ text })));
-add(blocks(gheeNutrition, "nutrition", (n) => ({ label: n.label, value: n.value })));
+add(blocks(gheeNutrition, "nutrition", (n) => ({ label: n.label, value: n.value, per_tbsp: n.perTbsp, sub: Boolean(n.sub) })));
 add(blocks(product.faqs, "faq", (f) => ({ question: f.q, answer: p(f.a) })));
 write("product", { sections: { main: { type: "main-product", settings: {}, ...pdp } }, order: ["main"] });
 

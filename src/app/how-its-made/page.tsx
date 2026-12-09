@@ -55,10 +55,17 @@ export default function HowItsMadePage() {
             </QuickAnswer>
           </div>
         </div>
-        {/* Animated: dahi churned back and forth with a wooden madhani until the butter floats up. */}
-        <Pausable className="mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[2rem]">
-          <div className="journey-sky relative size-full" style={{ "--sky-a": "#f08c4a", "--sky-b": "#fcd69a" } as React.CSSProperties}>
-            <ChurnScene />
+        {/* A madhani turned back and forth in a pot of dahi, drawn in line like the journey below. */}
+        <Pausable className="relative mx-auto aspect-[4/5] w-full max-w-sm overflow-hidden rounded-[1.5rem] bg-[#f5e8c6] text-ink-900">
+          <span className="pointer-events-none absolute inset-3 rounded-[1.05rem] border border-current opacity-15" aria-hidden />
+          <div className="absolute inset-x-[14%] top-[17%] bottom-[25%]">
+            <div className="scene" data-active="">
+              <ChurnScene />
+            </div>
+          </div>
+          <div className="absolute right-7 bottom-6 left-7 flex items-end justify-between gap-4 border-t border-current/20 pt-3">
+            <p className="font-display text-2xl leading-tight">Bilona churn</p>
+            <p className="text-right text-sm leading-snug opacity-75">Wooden madhani</p>
           </div>
         </Pausable>
       </section>

@@ -1,8 +1,8 @@
 {%- comment -%}
   Scroll-driven story of one batch, in the brand's eight steps. The stage stays in place (beside the
-  steps on wide screens, above them on phones) while the scenes change; a line of ghee runs down the
+  steps on wide screens, above them on phones) while the drawings change and the stage takes the colour of the batch; a line of ghee runs down the
   steps as you go. Driven by driveJourney() in farm-dip.js through the .journey class.
-  The eight illustrated scenes are fixed (snippets/journey-scenes.liquid), so keep eight steps in order.
+  The eight line drawings and batch names are fixed (snippets/journey-scenes.liquid), so keep eight steps in order.
 {%- endcomment -%}
 {%- liquid
   assign product = section.settings.product | default: all_products['pure-desi-buffalo-ghee']
@@ -20,16 +20,28 @@
 
   <div class="wrap grid pb-12 lg:grid-cols-[1fr_minmax(0,27rem)] lg:gap-x-16 lg:pt-14 lg:pb-20">
     <div data-stage class="sticky top-16 z-10 -mx-4 bg-pasture-950 px-4 pt-6 pb-4 sm:-mx-6 sm:px-6 lg:top-[calc(50vh-min(18rem,36vh))] lg:order-2 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0">
-      <div class="relative mx-auto h-[42svh] max-w-xl lg:aspect-[4/5] lg:h-auto lg:max-h-[72vh] lg:max-w-[min(27rem,57.6vh)]">
-        <div class="journey-sky relative size-full overflow-hidden rounded-[2rem]">
+      <div class="batch relative mx-auto h-[42svh] max-w-xl overflow-hidden rounded-[1.5rem] text-ink-900 lg:aspect-[4/5] lg:h-auto lg:max-h-[72vh] lg:max-w-[min(27rem,57.6vh)]">
+        <span class="pointer-events-none absolute inset-2.5 rounded-[1.05rem] border border-current opacity-15 sm:inset-3" aria-hidden="true"></span>
+        <div class="absolute inset-x-[18%] top-[16%] bottom-[24%] lg:inset-x-[11%] lg:top-[14%] lg:bottom-[21%]">
           {% render 'journey-scenes' %}
         </div>
+        {%- assign states = 'Buffalo milk|Warm milk|Dahi|Butter rising|Fresh butter|Washed butter|Golden ghee|Strained ghee' | split: '|' -%}
+        {%- assign total = section.blocks.size -%}
         {%- for block in section.blocks -%}
           {%- assign i = forloop.index0 -%}
-          <p data-i="{{ i }}" {% if i == 0 %}data-active{% endif %} aria-hidden="true" class="fact pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-cream py-2 pr-4 pl-2.5 text-sm font-semibold text-ink-900 shadow-[0_10px_24px_-12px_rgb(0_0_0/0.5)]">
-            <span class="grid size-7 place-items-center rounded-full bg-ghee-400 font-display text-xs">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-            {{ block.settings.fact }}
-          </p>
+          <div data-i="{{ i }}" {% if i == 0 %}data-active{% endif %} aria-hidden="true" class="fact pointer-events-none absolute inset-0">
+            <p class="absolute top-5 left-6 flex items-baseline gap-1.5 font-display sm:top-6 sm:left-7">
+              <span class="text-2xl leading-none sm:text-3xl">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+              <span class="text-xs opacity-50">/ {% if total < 10 %}0{% endif %}{{ total }}</span>
+            </p>
+            <span class="absolute top-[1.85rem] right-6 flex gap-1 sm:top-[2.2rem] sm:right-7">
+              {%- for b in section.blocks -%}<span class="h-0.5 w-2.5 rounded-full bg-current sm:w-3.5 {% if forloop.index0 <= i %}opacity-85{% else %}opacity-20{% endif %}"></span>{%- endfor -%}
+            </span>
+            <div class="absolute right-6 bottom-5 left-6 flex items-end justify-between gap-4 border-t border-current/20 pt-3 sm:right-7 sm:bottom-6 sm:left-7">
+              <p class="font-display text-xl leading-tight sm:text-2xl">{{ states[i] }}</p>
+              <p class="text-right text-xs leading-snug opacity-75 sm:text-sm">{{ block.settings.fact }}</p>
+            </div>
+          </div>
         {%- endfor -%}
       </div>
     </div>
@@ -69,7 +81,7 @@
   "name": "Ghee journey",
   "tag": "div",
   "settings": [
-    { "type": "text", "id": "title", "label": "Heading", "default": "From Rani to your kitchen, in eight steps." },
+    { "type": "text", "id": "title", "label": "Heading", "default": "From milk to ghee, in eight steps." },
     { "type": "textarea", "id": "lead", "label": "Text", "default": "Full-fat buffalo milk, a slow flame, a night to set, a wooden madhani and a muslin cloth. No shortcuts. Scroll to follow one batch." },
     { "type": "product", "id": "product", "label": "Product for the \"Shop ghee\" button" },
     { "type": "checkbox", "id": "show_process_link", "label": "Show \"The process in detail\" button", "default": true },

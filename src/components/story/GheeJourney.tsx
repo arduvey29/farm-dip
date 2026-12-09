@@ -3,20 +3,20 @@ import { processSteps } from "@/data/process";
 import { mainProduct } from "@/data/products";
 import { GheeDropMark, SectionTitle } from "@/components/ui/Ornament";
 import { JourneyDriver } from "./JourneyDriver";
-import { journeyScenes } from "./JourneyScenes";
+import { batchStates, journeyScenes } from "./JourneyScenes";
 
 const num = (i: number) => String(i + 1).padStart(2, "0");
 
 /**
- * Scroll-driven story of one batch, in the brand's eight steps: from Rani's milk to a strained jar.
+ * Scroll-driven story of one batch, in the brand's eight steps: from buffalo milk to a strained jar.
  * The stage stays in place (beside the steps on wide screens, above them on phones) while the scenes
- * change; a line of ghee runs down the steps as you go. The steps are plain HTML, so the content
+ * change colour with the batch; a line of ghee runs down the steps as you go. The steps are plain HTML, so the content
  * reads fully without JavaScript or motion. Driven by driveJourney() in lib/motion, which a Shopify
  * section can reuse as is.
  */
 export function GheeJourney({
   id = "journey-title",
-  title = "From Rani to your kitchen, in eight steps.",
+  title = "From milk to ghee, in eight steps.",
   onProcessPage = false,
   topSpace = "pt-16 lg:pt-24",
 }: {
@@ -44,26 +44,33 @@ export function GheeJourney({
           data-stage
           className="sticky top-16 z-10 -mx-4 bg-pasture-950 px-4 pt-6 pb-4 sm:-mx-6 sm:px-6 lg:top-[calc(50vh-min(18rem,36vh))] lg:order-2 lg:mx-0 lg:self-start lg:bg-transparent lg:p-0"
         >
-          <div className="relative mx-auto h-[42svh] max-w-xl lg:aspect-[4/5] lg:h-auto lg:max-h-[72vh] lg:max-w-[min(27rem,57.6vh)]">
-            <div className="journey-sky relative size-full overflow-hidden rounded-[2rem]">
+          <div className="batch relative mx-auto h-[42svh] max-w-xl overflow-hidden rounded-[1.5rem] text-ink-900 lg:aspect-[4/5] lg:h-auto lg:max-h-[72vh] lg:max-w-[min(27rem,57.6vh)]">
+            {/* Hairline frame, like a label. */}
+            <span className="pointer-events-none absolute inset-2.5 rounded-[1.05rem] border border-current opacity-15 sm:inset-3" aria-hidden />
+            <div className="absolute inset-x-[18%] top-[16%] bottom-[24%] lg:inset-x-[11%] lg:top-[14%] lg:bottom-[21%]">
               {journeyScenes.map((Scene, i) => (
                 <div key={i} className="scene" data-scene data-i={i} data-active={i === 0 ? "" : undefined}>
                   <Scene />
                 </div>
               ))}
             </div>
-            {/* The one fact that matters at each step. */}
+            {/* Step number, what the batch is now, and the one fact that matters. */}
             {processSteps.map((step, i) => (
-              <p
-                key={step.id}
-                data-i={i}
-                data-active={i === 0 ? "" : undefined}
-                aria-hidden
-                className="fact pointer-events-none absolute top-4 left-4 inline-flex items-center gap-2 rounded-full bg-cream py-2 pr-4 pl-2.5 text-sm font-semibold text-ink-900 shadow-[0_10px_24px_-12px_rgb(0_0_0/0.5)]"
-              >
-                <span className="grid size-7 place-items-center rounded-full bg-ghee-400 font-display text-xs">{num(i)}</span>
-                {step.fact}
-              </p>
+              <div key={step.id} data-i={i} data-active={i === 0 ? "" : undefined} aria-hidden className="fact pointer-events-none absolute inset-0">
+                <p className="absolute top-5 left-6 flex items-baseline gap-1.5 font-display sm:top-6 sm:left-7">
+                  <span className="text-2xl leading-none sm:text-3xl">{num(i)}</span>
+                  <span className="text-xs opacity-50">/ {num(processSteps.length - 1)}</span>
+                </p>
+                <span className="absolute top-[1.85rem] right-6 flex gap-1 sm:top-[2.2rem] sm:right-7">
+                  {processSteps.map((s, k) => (
+                    <span key={s.id} className={`h-0.5 w-2.5 rounded-full bg-current sm:w-3.5 ${k <= i ? "opacity-85" : "opacity-20"}`} />
+                  ))}
+                </span>
+                <div className="absolute right-6 bottom-5 left-6 flex items-end justify-between gap-4 border-t border-current/20 pt-3 sm:right-7 sm:bottom-6 sm:left-7">
+                  <p className="font-display text-xl leading-tight sm:text-2xl">{batchStates[i]}</p>
+                  <p className="text-right text-xs leading-snug opacity-75 sm:text-sm">{step.fact}</p>
+                </div>
+              </div>
             ))}
           </div>
         </div>

@@ -96,28 +96,20 @@ async function product() {
   const csv = readFileSync(join(setup, "products.csv"), "utf8");
   const body = csv.match(/"(<p>[\s\S]*?<\/p>)"/)[1].replace(/""/g, '"');
   // The photos come from scripts/product-photos.mjs, the chart from the label. Alt texts name the size
-  // ("1 L jar", "500 ml jar", "5 L jar"): the theme's gallery shows each size's photos by that; the chart is for all.
+  // ("1 L jar", "500 ml jar", "5 L jar"): the theme's gallery shows each size's photos by that; the lid and label close-ups and the chart are for all.
   const images = [
     ["photo-front.jpg", "Farm Dip pure desi buffalo ghee, 1 L jar with a gold lid"],
     ["photo-log.jpg", "Farm Dip buffalo ghee 1 L jar on a tree stump outdoors"],
-    ["photo-angle.jpg", "Farm Dip 1 L jar from above, showing the creamy white ghee and the badge on the lid"],
-    ["photo-back.jpg", "Back of the Farm Dip 1 L jar: from the heart of our farms to your home, pure goodness in every spoon"],
     ["photo-stone.jpg", "Farm Dip buffalo ghee 1 L jar on a stone among dry herbs"],
-    ["photo-lid.jpg", "Farm Dip 1 L jar lid with the farmer resting under a banyan tree"],
     ["photo-leaves.jpg", "Farm Dip buffalo ghee 1 L jar resting on dry leaves"],
     ["photo-500-front.jpg", "Farm Dip pure desi buffalo ghee, 500 ml jar with a gold lid"],
     ["photo-500-brass.jpg", "Farm Dip 500 ml jar outdoors beside a brass milk can and a bowl of ghee"],
-    ["photo-500-lid.jpg", "Farm Dip 500 ml jar from above, with the badge on the lid"],
     ["photo-500-kitchen.jpg", "Farm Dip 500 ml jar on a kitchen board with a spoon of ghee"],
-    ["photo-500-label.jpg", "Label of the Farm Dip 500 ml jar: 100% natural, rich in vitamins, no preservatives"],
-    ["photo-500-back.jpg", "Side of the Farm Dip 500 ml jar with the nutrition panel"],
     ["photo-5l-front.jpg", "Farm Dip pure desi buffalo ghee, 5 L jar with a gold lid"],
     ["photo-5l-kitchen.jpg", "Farm Dip 5 L jar in the kitchen beside a brass bowl of ghee"],
-    ["photo-5l-angle.jpg", "Farm Dip 5 L jar from the side"],
     ["photo-5l-garden.jpg", "Farm Dip 5 L jar on a stone in the garden"],
-    ["photo-5l-lid.jpg", "Farm Dip 5 L jar from above, with the badge on the lid"],
-    ["photo-5l-label.jpg", "Label of the Farm Dip 5 L jar: pure desi ghee, rich, natural, healthy"],
-    ["photo-5l-back.jpg", "Back of the Farm Dip 5 L jar with the nutrition panel"],
+    ["photo-lid.jpg", "Lid of the Farm Dip jar, with the farmer resting under a banyan tree"],
+    ["photo-back.jpg", "Label of the Farm Dip jar: from the heart of our farms to your home, pure goodness in every spoon"],
     ["nutrition-chart.jpg", "Nutrition information for Farm Dip buffalo ghee, per 100 g and per tablespoon"],
   ];
   const staged = {};

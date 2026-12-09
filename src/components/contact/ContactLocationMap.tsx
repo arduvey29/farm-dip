@@ -4,12 +4,12 @@ import { Icon } from "@/components/ui/Icon";
 export function ContactLocationMap() {
   const { address } = site;
   const fullAddress = `${address.street}, ${address.locality}, ${address.region} ${address.postalCode}`;
-  const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${address.locality}, ${address.region}, India`)}`;
+  const directionsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${fullAddress}, India`)}`;
 
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   const embedUrl = apiKey
-    ? `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${encodeURIComponent(`${site.name}, ${address.locality}, ${address.region}, India`)}&zoom=14`
-    : `https://maps.google.com/maps?q=${encodeURIComponent(`${address.locality}, ${address.region}, India`)}&t=&z=13&ie=UTF8&iwloc=&output=embed`;
+    ? `https://www.google.com/maps/embed/v1/place?key=${apiKey}&q=${encodeURIComponent(`${fullAddress}, India`)}&zoom=15`
+    : `https://maps.google.com/maps?q=${encodeURIComponent(`${fullAddress}, India`)}&t=&z=15&ie=UTF8&iwloc=&output=embed`;
 
   return (
     <div className="pt-2">

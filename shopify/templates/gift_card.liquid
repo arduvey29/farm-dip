@@ -11,7 +11,7 @@
   </head>
   <body class="grid min-h-svh place-items-center bg-cream p-6">
     <main class="w-full max-w-md rounded-[2rem] bg-milk p-8 text-center shadow-md">
-      <img src="{{ 'farm-dip-badge.svg' | asset_url }}" alt="" width="400" height="460" class="mx-auto h-20 w-auto">
+      <img src="{{ 'farm-dip-logo.png' | asset_url }}" alt="" width="512" height="512" class="mx-auto h-20 w-auto">
       <h1 class="mt-4 font-display text-3xl">{{ shop.name }} gift card</h1>
       <p class="mt-2 font-display text-5xl text-ghee-700">{{ gift_card.balance | money_without_currency | remove: '.00' | prepend: '₹' }}</p>
       {%- if gift_card.expired or gift_card.enabled == false -%}

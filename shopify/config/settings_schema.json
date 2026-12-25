@@ -10,7 +10,8 @@
   {
     "name": "Brand and contact",
     "settings": [
-      { "type": "image_picker", "id": "logo", "label": "Logo badge", "info": "Leave empty to use the Farm Dip badge that ships with the theme." },
+      { "type": "image_picker", "id": "logo", "label": "Logo badge", "info": "Leave empty to use the Farm Dip logo that ships with the theme." },
+      { "type": "image_picker", "id": "favicon", "label": "Favicon", "info": "Leave empty to use the Farm Dip favicon that ships with the theme." },
       { "type": "text", "id": "logo_tagline", "label": "Line under the logo", "default": "Pure desi ghee" },
       { "type": "text", "id": "legal_name", "label": "Legal name", "default": "Farm Dip Foods Pvt. Ltd." },
       { "type": "text", "id": "address", "label": "Address (one line)", "default": "C-1/47, Sector 1, Chitrakoot, Vaishali Nagar, Jaipur, Rajasthan 302021" },

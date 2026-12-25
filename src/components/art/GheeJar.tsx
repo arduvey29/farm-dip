@@ -38,7 +38,7 @@ export function GheeJar({ id, className = "", fill = "full", ...svg }: { id: str
         <rect x="27" y="50" width="8" height="120" rx="4" fill="#fff" opacity="0.35" />
       </g>
       <rect x="16" y="44" width="108" height="134" rx="18" fill="none" stroke="var(--color-ink-900)" strokeOpacity="0.3" strokeWidth="1.5" />
-      <image href={asset("/images/brand/farm-dip-badge.svg")} x="37" y="74" width="66" height="76" />
+      <image href={asset("/images/brand/farm-dip-logo.png")} x="35" y="77" width="70" height="70" />
       <rect x="16" y="154" width="108" height="14" fill="var(--color-ink-900)" />
       <path d="M16 156.5h108M16 165.5h108" stroke="var(--color-brass)" strokeWidth="0.8" />
 

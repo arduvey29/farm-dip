@@ -16,7 +16,7 @@
       "name": {{ shop.name | json }},
       "legalName": {{ settings.legal_name | json }},
       "url": {{ request.origin | append: routes.root_url | json }},
-      "logo": {{ 'farm-dip-badge.svg' | asset_url | prepend: 'https:' | json }},
+      "logo": {{ 'farm-dip-logo.png' | asset_url | prepend: 'https:' | json }},
       "email": {{ settings.email | json }},
       "telephone": {{ settings.phone_href | json }},
       "address": {

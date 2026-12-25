@@ -39,7 +39,7 @@ function PourArt() {
       <rect x="120" y="244" width="172" height="208" rx="26" fill="none" stroke="var(--color-ink-900)" strokeOpacity="0.28" strokeWidth="2" />
       <rect x="128" y="232" width="156" height="16" rx="6" fill="rgb(255 255 255 / 0.7)" stroke="var(--color-ink-900)" strokeOpacity="0.28" strokeWidth="2" />
       <rect x="160" y="326" width="92" height="92" rx="14" fill="#fff6e0" stroke="var(--color-ink-900)" strokeOpacity="0.15" />
-      <image href={asset("/images/brand/farm-dip-badge.svg")} x="176" y="332" width="60" height="69" />
+      <image href={asset("/images/brand/farm-dip-logo.png")} x="173" y="334" width="66" height="66" />
 
       {/* Over the rim, and a little pool on the table. */}
       <path className="pour-spill" d="M282 236C300 242 300 262 298 296S294 420 300 452" pathLength={1} strokeDasharray="1 1" fill="none" stroke="url(#pour-ghee)" strokeWidth="11" strokeLinecap="round" />

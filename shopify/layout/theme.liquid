@@ -7,8 +7,17 @@
     <meta name="theme-color" content="#fff8e8">
     <meta name="color-scheme" content="light">
     <link rel="canonical" href="{{ canonical_url }}">
-    <link rel="icon" type="image/svg+xml" href="{{ 'farm-dip-emblem.svg' | asset_url }}">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ 'farm-dip-apple-icon.png' | asset_url }}">
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 32, height: 32 }}">
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- else -%}
+      <link rel="icon" href="{{ 'farm-dip-favicon.ico' | asset_url }}" sizes="any">
+      <link rel="icon" type="image/svg+xml" href="{{ 'farm-dip-emblem.svg' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="48x48" href="{{ 'farm-dip-favicon-48x48.png' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="32x32" href="{{ 'farm-dip-favicon-32x32.png' | asset_url }}">
+      <link rel="icon" type="image/png" sizes="16x16" href="{{ 'farm-dip-favicon-16x16.png' | asset_url }}">
+      <link rel="apple-touch-icon" sizes="180x180" href="{{ 'farm-dip-apple-icon.png' | asset_url }}">
+    {%- endif -%}
 
     <title>
       {{ page_title }}

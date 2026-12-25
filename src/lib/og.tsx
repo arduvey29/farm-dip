@@ -12,15 +12,14 @@ async function loadAssets() {
   const [author, general, badge] = await Promise.all([
     readFile(join(fonts, "Author-Semibold.ttf")),
     readFile(join(fonts, "GeneralSans-Medium.ttf")),
-    readFile(join(process.cwd(), "public/images/brand/farm-dip-badge.svg")),
+    readFile(join(process.cwd(), "public/images/brand/farm-dip-logo.png")),
   ]);
   return {
     fonts: [
       { name: "Author", data: author, weight: 600 as const, style: "normal" as const },
       { name: "General Sans", data: general, weight: 500 as const, style: "normal" as const },
     ],
-    // The badge's lettering is already outlined, so it renders the same in Satori as everywhere else.
-    badge: `data:image/svg+xml;base64,${badge.toString("base64")}`,
+    badge: `data:image/png;base64,${badge.toString("base64")}`,
   };
 }
 
@@ -35,7 +34,7 @@ export async function renderOg({ kicker, title, footer }: { kicker: string; titl
         <div style={{ position: "absolute", right: -60, top: -40, width: 560, height: 560, borderRadius: 9999, background: C.ghee, display: "flex" }} />
         <div style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 18, background: C.pasture, display: "flex" }} />
         {/* eslint-disable-next-line @next/next/no-img-element -- Satori renders plain <img> only. */}
-        <img src={badge} width={340} height={391} alt="" style={{ position: "absolute", right: 90, top: 92 }} />
+        <img src={badge} width={360} height={360} alt="" style={{ position: "absolute", right: 80, top: 112 }} />
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "space-between", padding: "64px 72px 70px", width: "62%" }}>
           <div style={{ display: "flex", fontSize: 32, fontFamily: "Author", color: C.ink }}>{site.name}</div>
           <div style={{ display: "flex", flexDirection: "column" }}>

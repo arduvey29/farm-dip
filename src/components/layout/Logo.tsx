@@ -7,11 +7,11 @@ import { asset } from "@/lib/assets";
 import { site } from "@/lib/site";
 
 /**
- * The Farm Dip badge: a farmer resting under a banyan beside his fields, in a cream oval seal.
- * Drawn in src/components/brand/badge.mjs and written to /public/images/brand by `npm run placeholders`.
+ * The Farm Dip circular emblem: generated from /public/logo.jpeg by `npm run favicons`
+ * to /public/images/brand/farm-dip-logo.png (transparent exterior, opaque white interior).
  */
 export function LogoMark({ className = "h-14 w-auto" }: { className?: string }) {
-  return <Image src={asset("/images/brand/farm-dip-badge.svg")} alt="" width={400} height={460} className={className} />;
+  return <Image src={asset("/images/brand/farm-dip-logo.png")} alt="" width={512} height={512} className={className} />;
 }
 
 /** The wordmark in type: "Farm Dip" in Adobe Caslon Bold. */

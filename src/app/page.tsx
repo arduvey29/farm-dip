@@ -8,7 +8,7 @@ import { SizeCard } from "@/components/product/SizeCard";
 import { GheeJourney } from "@/components/story/GheeJourney";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { Icon } from "@/components/ui/Icon";
-import { SectionTitle } from "@/components/ui/Ornament";
+import { LeafSprig, SectionTitle } from "@/components/ui/Ornament";
 import { HomeReviews } from "@/components/home/HomeReviews";
 
 const description =
@@ -112,6 +112,10 @@ export default function HomePage() {
       <section className="bg-ghee-400 text-ink-950" aria-labelledby="bring-home">
         <div className="wrap flex flex-col items-start justify-between gap-5 py-8 sm:flex-row sm:items-center sm:py-9 lg:py-10">
           <div>
+            <p className="mb-2 flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.22em] text-pasture-900 uppercase">
+              <LeafSprig className="h-3 w-5 text-pasture-800" />
+              Rooted in tradition
+            </p>
             <h2 id="bring-home" className="font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-[2.5rem]">
               Bring home a jar.
             </h2>

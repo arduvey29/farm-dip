@@ -11,7 +11,7 @@ const iconsDir = path.join(rootDir, "public", "icons");
 const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), "farm-dip-logo-"));
 
 function runCutout(outPath, size, padRatio) {
-  execFileSync("python", ["-I", path.join(rootDir, "scripts", "logo-cutout.py"), srcLogo, outPath, String(size), String(padRatio)], {
+  execFileSync("python", ["-P", path.join(rootDir, "scripts", "logo-cutout.py"), srcLogo, outPath, String(size), String(padRatio)], {
     stdio: "inherit",
   });
 }
@@ -92,6 +92,11 @@ async function main() {
   runCutout(master1024, 1024, 0.015);
   runCutout(tight1024, 1024, 0.004);
 
+  // Small sizes (favicon.ico, 16-48 px PNGs, the SVG tab icon) use the banyan-and-farmer mark from the
+  // centre of the badge: the full badge's lettering is unreadable that small. Big icons keep the badge.
+  const mark1024 = path.join(tmpDir, "logo-mark-1024.png");
+  execFileSync("python", ["-P", path.join(rootDir, "scripts", "logo-mark.py"), srcLogo, mark1024, "1024"], { stdio: "inherit" });
+
   // 1. Brand logo PNG (512x512 RGBA transparent exterior, opaque white interior)
   const logo512 = await sharp(master1024).resize(512, 512).png({ compressionLevel: 9 }).toBuffer();
   const logo512Path = path.join(brandDir, "farm-dip-logo.png");
@@ -105,7 +110,7 @@ async function main() {
   console.log("✓ Created public/images/brand/farm-dip-badge.svg & farm-dip-emblem.svg");
 
   // 3. Multi-size favicon.ico (16, 32, 48)
-  const icoBuffer = await buildIco([16, 32, 48], tight1024);
+  const icoBuffer = await buildIco([16, 32, 48], mark1024);
   fs.writeFileSync(path.join(rootDir, "public", "favicon.ico"), icoBuffer);
   fs.writeFileSync(path.join(rootDir, "src", "app", "favicon.ico"), icoBuffer);
   console.log("✓ Created public/favicon.ico and src/app/favicon.ico (16, 32, 48)");
@@ -118,7 +123,7 @@ async function main() {
     { name: "favicon.png", size: 32 },
   ];
   for (const item of pngSizes) {
-    const buf = await sharp(tight1024)
+    const buf = await sharp(mark1024)
       .resize(item.size, item.size, { fit: "contain", background: { r: 0, g: 0, b: 0, alpha: 0 } })
       .png({ compressionLevel: 9 })
       .toBuffer();
@@ -127,7 +132,8 @@ async function main() {
   }
 
   // 5. SVG favicons (public/favicon.svg & src/app/icon.svg)
-  const svgIcon = wrapPngInSvg(emblem256, 256);
+  const mark256 = await sharp(mark1024).resize(256, 256).png({ compressionLevel: 9 }).toBuffer();
+  const svgIcon = wrapPngInSvg(mark256, 256);
   fs.writeFileSync(path.join(rootDir, "src", "app", "icon.svg"), svgIcon);
   fs.writeFileSync(path.join(rootDir, "public", "favicon.svg"), svgIcon);
   console.log("✓ Created src/app/icon.svg & public/favicon.svg");
@@ -191,7 +197,7 @@ if os.path.exists(social_path):
     soc.convert("RGB").save(social_path, "JPEG", quality=92, optimize=True)
     print(f"OK updated {social_path} (2400x1256)")
 `;
-    execFileSync("python", ["-I", "-c", pyScript, master1024, caslonBold, generalMed, checkoutOut, socialPath], {
+    execFileSync("python", ["-P", "-c", pyScript, master1024, caslonBold, generalMed, checkoutOut, socialPath], {
       stdio: "inherit",
     });
   } else {

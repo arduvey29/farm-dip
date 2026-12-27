@@ -2,6 +2,7 @@ import Link from "next/link";
 import { footerNav, site } from "@/lib/site";
 import { LogoMark, Wordmark } from "./Logo";
 import { Icon } from "@/components/ui/Icon";
+import { LeafSprig } from "@/components/ui/Ornament";
 
 async function currentYear() {
   "use cache";
@@ -27,8 +28,15 @@ export async function Footer() {
         {/* Brand & NAP block - spans full width on phone & tablet, 1.5fr on desktop */}
         <div className="col-span-2 space-y-2 sm:col-span-4 lg:col-span-1">
           <Link href="/" className="inline-flex items-center gap-2" aria-label={`${site.name} home`}>
-            <LogoMark className="h-7 w-auto shrink-0 sm:h-8" />
-            <Wordmark className="text-xl text-cream" />
+            <LogoMark className="h-11 w-auto shrink-0 sm:h-12" />
+            <span className="flex flex-col gap-1">
+              <Wordmark className="text-xl leading-none text-cream" />
+              {/* The logo's own line, with its leaf sprig. */}
+              <span className="flex items-center gap-1.5 text-[0.6rem] font-semibold tracking-[0.2em] text-ghee-300 uppercase">
+                <LeafSprig className="h-2 w-3.5 text-pasture-300" />
+                Pure • Fresh • Natural
+              </span>
+            </span>
           </Link>
 
           <address className="space-y-1 text-xs not-italic text-pasture-300">

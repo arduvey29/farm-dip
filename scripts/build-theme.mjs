@@ -36,6 +36,7 @@ const copies = [
   ["public/images/brand/farm-dip-badge.svg", "farm-dip-badge.svg"],
   ["public/images/brand/farm-dip-emblem.svg", "farm-dip-emblem.svg"],
   ["public/favicon.ico", "farm-dip-favicon.ico"],
+  ["public/favicon.svg", "farm-dip-favicon.svg"],
   ["public/favicon-16x16.png", "farm-dip-favicon-16x16.png"],
   ["public/favicon-32x32.png", "farm-dip-favicon-32x32.png"],
   ["public/favicon-48x48.png", "farm-dip-favicon-48x48.png"],

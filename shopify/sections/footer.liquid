@@ -24,8 +24,13 @@
   <div class="wrap grid grid-cols-2 gap-x-5 gap-y-6 py-6 sm:grid-cols-4 lg:grid-cols-[1.5fr_1fr_1fr_1fr_1fr] lg:gap-6 lg:py-6">
     <div class="col-span-2 space-y-2 sm:col-span-4 lg:col-span-1">
       <a href="{{ routes.root_url }}" class="inline-flex items-center gap-2" aria-label="{{ shop.name }} home">
-        {% render 'logo-mark', class: 'h-7 w-auto shrink-0 sm:h-8' %}
-        <span class="font-caslon font-bold whitespace-nowrap text-xl text-cream">{{ shop.name }}</span>
+        {% render 'logo-mark', class: 'h-11 w-auto shrink-0 sm:h-12' %}
+        <span class="flex flex-col gap-1">
+          <span class="font-caslon font-bold whitespace-nowrap text-xl leading-none text-cream">{{ shop.name }}</span>
+          <span class="flex items-center gap-1.5 text-[0.6rem] font-semibold tracking-[0.2em] text-ghee-300 uppercase">
+            {% render 'leaf-sprig', class: 'h-2 w-3.5 text-pasture-300' %}Pure • Fresh • Natural
+          </span>
+        </span>
       </a>
       {%- comment -%} NAP block: keep identical to Google Business Profile and structured data. {%- endcomment -%}
       <address class="space-y-1 text-xs not-italic text-pasture-300">
